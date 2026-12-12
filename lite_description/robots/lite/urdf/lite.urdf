@@ -387,13 +387,13 @@
   <!-- Link right_ankle_yaw -->
   <link name="right_ankle_yaw">
     <inertial>
-      <origin xyz="-0.00309297 -0.00191258 -0.185019" rpy="0 0 0" />
-      <mass value="1.04107" />
-      <inertia ixx="0.00552255" ixy="-3.17411e-06" ixz="0.000114244" iyy="0.00554761" iyz="3.88707e-05" izz="0.000847563" />
+      <origin xyz="-0.00306678 -0.00150516 -0.185524" rpy="0 0 0" />
+      <mass value="1.03" />
+      <inertia ixx="0.00548101" ixy="-2.14844e-06" ixz="0.000112985" iyy="0.00552022" iyz="1.89409e-05" izz="0.000829397" />
     </inertial>
     <!-- Part right_ankle_yaw_parts -->
     <visual>
-      <origin xyz="-0.00309297 -0.00191258 -0.185019" rpy="-0 -0 -0" />
+      <origin xyz="-0.00306678 -0.00150516 -0.185524" rpy="-0 -0 -0" />
       <geometry>
         <mesh filename="../meshes/visual/right_ankle_yaw_visual.stl" />
       </geometry>

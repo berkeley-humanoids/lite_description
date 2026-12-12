@@ -152,9 +152,9 @@
               <geom size="0.044 0.151895" pos="-0.015 0.1519 0" quat="0.499998 -0.5 -0.5 -0.500002" type="capsule" group="3" />
               <geom pos="-0.00499729 0.0402363 0.000237326" quat="0.707105 0.707108 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_knee_pitch_visual" />
               <body name="right_ankle_yaw" pos="-0.015 0 0" quat="0.707105 0.707108 0 0">
-                <inertial pos="-0.00309297 -0.00191258 -0.185019" quat="0.671827 -0.00626216 -0.01127 0.740596" mass="1.04107" diaginertia="0.00554815 0.00552512 0.000844451" />
+                <inertial pos="-0.00306678 -0.00150516 -0.185524" quat="0.690565 -0.00737965 -0.00984397 0.723166" mass="1.03" diaginertia="0.00552037 0.00548367 0.000826577" />
                 <joint name="right_ankle_yaw" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-14 14" frictionloss="0.1" armature="0.001" />
-                <geom pos="-0.00309297 -0.00191258 -0.185019" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_ankle_yaw_visual" />
+                <geom pos="-0.00306678 -0.00150516 -0.185524" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_ankle_yaw_visual" />
                 <body name="right_ankle_pitch" pos="0.01 0 -0.34" quat="0.707105 -0.707108 0 0">
                   <inertial pos="-0.0034563 0.0305415 3.0429e-08" quat="0.610574 0.356649 -0.610574 0.356652" mass="0.34" diaginertia="0.00023506 0.000192291 0.000131001" />
                   <joint name="right_ankle_pitch" pos="0 0 0" axis="0 0 1" range="-0.523599 0.872665" actuatorfrcrange="-14 14" frictionloss="0.1" armature="0.001" />
