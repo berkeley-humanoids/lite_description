@@ -10,6 +10,7 @@ Usage:
 import argparse
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -47,16 +48,19 @@ def generate(robot_dir: Path, keep_assets: bool = False, convert: bool = False) 
         arguments.append("--save-pickle")
     subprocess.run(arguments, check=True)
 
-    # Replace the old meshes, so that a removed or renamed part leaves no stale mesh.
+    produced = cad_dir / f"{output_filename}.urdf"
+    urdf = produced.read_text()
+    # Replace the old meshes, so that a removed or renamed part leaves no stale mesh. Copy only the
+    # meshes that the URDF uses: onshape-to-robot also merges the collision meshes that
+    # no_collision_meshes then removes from the robot.
     visual_dir = robot_dir / "meshes" / "visual"
     shutil.rmtree(visual_dir, ignore_errors=True)
-    shutil.copytree(assets_dir / "merged", visual_dir)
+    visual_dir.mkdir(parents=True)
+    for name in sorted(set(re.findall(r'assets/merged/([^"]+)"', urdf))):
+        shutil.copy(assets_dir / "merged" / name, visual_dir / name)
     hub = robot_dir / "urdf" / f"{robot_dir.name}.urdf"
     hub.parent.mkdir(exist_ok=True)
-    produced = cad_dir / f"{output_filename}.urdf"
-    hub.write_text(
-        produced.read_text().replace("assets/merged/", "../meshes/visual/").replace("package://", "")
-    )
+    hub.write_text(urdf.replace("assets/merged/", "../meshes/visual/").replace("package://", ""))
     produced.unlink()
 
     if not keep_assets:

@@ -512,7 +512,7 @@ wheels = [
 
 [[package]]
 name = "onshape-to-robot"
-version = "1.8.2"
+version = "1.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama" },
@@ -524,7 +524,7 @@ dependencies = [
     { name = "requests" },
     { name = "transforms3d" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/39/5a/8ba33c034a5031a2ca3fb6998b5d00683d923347f472890dfb671a9b38e6/onshape_to_robot-1.8.2.tar.gz", hash = "sha256:c22e5c3985b07ac4af105f1f390235e18c685c5c2dc19b5e6506bfa85739d472", size = 46597, upload-time = "2026-03-27T09:06:34.662Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/29/67/2b077bcc70628c2d6f03bc7637735b6150bfd7988fcc16f509efc2f89080/onshape_to_robot-1.10.0.tar.gz", hash = "sha256:09a09c1b5382a04e34230e1954f7a99d80d9a1ebbb7915c950c270ca07b6972f", size = 64445, upload-time = "2026-12-10T12:51:39.563Z" }
 
 [[package]]
 name = "packaging"

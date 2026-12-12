@@ -19,5 +19,6 @@
     "merge_stls": true,
     "simplify_stls": true,
     "max_stl_size": 2,
-    "use_scads": true
+    "use_scads": true,
+    "no_collision_meshes": true
 }
