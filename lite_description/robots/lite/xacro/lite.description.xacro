@@ -560,15 +560,27 @@
       </inertial>
       <!-- Part chest_parts -->
       <collision>
-        <origin xyz="0.00823 5e-05 0.15711" rpy="0 0 -1.5708" />
+        <origin xyz="0.01982 0 0.04783" rpy="1.5708 1.5708 0" />
         <geometry>
-          <sphere radius="0.074" />
+          <cylinder length="0.02812" radius="0.06794" />
         </geometry>
       </collision>
       <collision>
-        <origin xyz="-0.01678 -3e-05 0.26833" rpy="0 0 -1.5708" />
+        <origin xyz="0.01851 0 0.15901" rpy="1.5708 1.5708 0" />
         <geometry>
-          <sphere radius="0.058" />
+          <cylinder length="0.01426" radius="0.07487" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="-0.00068 0 0.22234" rpy="1.5708 1.5708 0" />
+        <geometry>
+          <cylinder length="0.02411" radius="0.06994" />
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="-0.01782 0 0.2687" rpy="1.5708 1.5708 0" />
+        <geometry>
+          <cylinder length="0.06752" radius="0.04824" />
         </geometry>
       </collision>
       <visual>
