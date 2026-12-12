@@ -2,5 +2,5 @@
 
 // Upper arm. One capsule from the shoulder outline to the elbow.
 
-translate([195.82, 0, 0]) rotate([0, 90, -180])
-    cylinder(r=35, h=188.35, center=true);
+translate([235.81, 0, 360.00]) rotate([0, 90, -180])
+    cylinder(r=35, h=208.37, center=true);

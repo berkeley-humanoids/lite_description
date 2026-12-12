@@ -1,6 +1,6 @@
 # Generation
 
-A generator makes the URDF, the MJCF, the xacro and the meshes of each variant from the Onshape CAD. Each variant is an assembly and a configuration of the Onshape document `e9ee61a2e2678af2088d9f31`. `cad/config.json` sets them.
+A generator makes the URDF, the MJCF, the xacro and the meshes of each variant from the Onshape CAD. Each variant is an assembly and a configuration of the Onshape document `e9ee61a2e2678af2088d9f31`. `cad/config.json` sets them. The CAD has no assembly with the 3-DoF waist of `lite_pro`. Thus `lite_pro` is the `lite` export with two more joints, `waist_roll` and `waist_pitch`. Their axes cross 80 mm above `waist_yaw`, 160 mm above the hip center. The links between the three waist joints have no parts. The `cad/config.json` of `lite_pro` still names the old Pro assembly, thus an Onshape export of `lite_pro` gives the old model.
 
 ## Run the generator
 
