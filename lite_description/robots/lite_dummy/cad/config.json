@@ -12,6 +12,7 @@
     "simplify_stls": true,
     "max_stl_size": 2,
     "use_scads": true,
+    "no_collision_meshes": true,
     "joint_properties": {
         "default": {
             "max_effort": 100,
