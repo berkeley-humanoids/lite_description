@@ -1,5 +1,5 @@
 {
-    "_comment": "lite_pro sets only the integrator. implicitfast integrates the actuator damping, as the MuJoCo docs recommend. The other <option> attributes keep the MuJoCo defaults. exclude: at rest, the pelvis capsule across the hip motors overlaps both butt (hip_roll) capsules.",
+    "_comment": "lite_pro sets only the integrator. implicitfast integrates the actuator damping, as the MuJoCo docs recommend. The other <option> attributes keep the MuJoCo defaults. exclude: at rest, the pelvis capsule across the hip motors overlaps both butt (hip_roll) capsules, and the lowest chest capsule overlaps the pelvis block. The waist_yaw and waist_roll links are between the pelvis and the chest, so MuJoCo keeps the contacts of the pelvis with the chest.",
     "integrator": "implicitfast",
-    "exclude": [["pelvis", "left_hip_roll"], ["pelvis", "right_hip_roll"]]
+    "exclude": [["pelvis", "left_hip_roll"], ["pelvis", "right_hip_roll"], ["pelvis", "chest"]]
 }
