@@ -23,6 +23,8 @@
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <!-- The build generates the stock hands with the lite_description.workflow.hand module. -->
+  <buildtool_depend>python3</buildtool_depend>
 
   <!-- xacro is the one runtime need: consumers expand our *.urdf.xacro. -->
   <exec_depend>xacro</exec_depend>

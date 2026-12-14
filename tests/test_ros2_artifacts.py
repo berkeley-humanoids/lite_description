@@ -10,10 +10,18 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from lite_description import ROBOTS_DIR, VARIANTS
+from lite_description import HANDS, ROBOTS_DIR, VARIANTS, compose, get_urdf_path
 from lite_description.workflow import robot_model, urdf_to_xacro
 
 ROS2_CONTROL_VARIANTS = sorted(path.parent.parent.name for path in ROBOTS_DIR.glob("*/cad/ros2_control.json"))
+
+
+def takes_hand(variant: str) -> bool:
+    links = {link.get("name") for link in robot_model.parse(get_urdf_path(variant)).getroot().findall("link")}
+    return all(compose.mount_link(side) in links for side in compose.SIDES)
+
+
+HAND_VARIANTS = [variant for variant in VARIANTS if takes_hand(variant)]
 
 # The xacro args of each backend: mock (the default), real, sim, and sim over real.
 BACKENDS = {
@@ -54,6 +62,12 @@ def test_committed_xacro_matches_generator(variant):
         ET.fromstring(text.encode())
         committed = (ROBOTS_DIR / variant / "xacro" / name).read_text()
         assert committed == text, f"{name} is stale. Run `lite-description-generate {variant} --only xacro`."
+
+
+@pytest.mark.parametrize("variant", VARIANTS)
+def test_only_a_variant_with_mount_frames_has_the_hand_arg(variant):
+    text = (ROBOTS_DIR / variant / "xacro" / f"{variant}.urdf.xacro").read_text()
+    assert (f'<xacro:arg name="{urdf_to_xacro.HAND_ARG}" default="none"/>' in text) == (variant in HAND_VARIANTS)
 
 
 @pytest.mark.parametrize("variant", VARIANTS)
@@ -112,6 +126,23 @@ def test_xacro_expands_to_a_valid_urdf(variant, backend, tmp_path):
     urdf.write_text(expand(variant, BACKENDS[backend]))
     checked = subprocess.run(["check_urdf", str(urdf)], capture_output=True, text=True)
     assert checked.returncode == 0, checked.stderr
+
+
+@requires_xacro
+@pytest.mark.parametrize("variant", HAND_VARIANTS)
+@pytest.mark.parametrize("hand", HANDS)
+def test_xacro_with_a_hand_expands_to_the_composed_urdf(variant, hand, tmp_path):
+    """The xacro with ``hand:=<hand>`` has the links and joints of the composed URDF, and base_link."""
+    urdf = tmp_path / f"{variant}_{hand}.urdf"
+    urdf.write_text(expand(variant, [f"{urdf_to_xacro.HAND_ARG}:={hand}"]))
+    checked = subprocess.run(["check_urdf", str(urdf)], capture_output=True, text=True)
+    assert checked.returncode == 0, checked.stderr
+    expanded = ET.parse(urdf).getroot()
+    composed = ET.parse(get_urdf_path(variant, hand)).getroot()
+    for tag in ("link", "joint"):
+        names = {element.get("name") for element in expanded.findall(tag)}
+        assert names - {"base_link", f"base_link_to_{robot_model.root_link(composed)}"} == {
+            element.get("name") for element in composed.findall(tag)}
 
 
 @requires_xacro

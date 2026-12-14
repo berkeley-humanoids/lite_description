@@ -1,0 +1,21 @@
+{
+    "_comment": "The effort and velocity limits are the limits of the BrainCo URDF (revo2_description 1.1.1). BrainCo gives no rotor inertia or friction. The armature of 0.001 kg m^2 keeps the 9 g phalanges stable at a 2 ms timestep. With no armature, a phalanx goes through its joint limit. The friction loss is 0.01 N m, 0.5% to 2% of the effort limit.",
+    "(left|right)_thumb_metacarpal_joint": {
+        "friction_loss": 0.01,
+        "armature": 0.001,
+        "effort_limit": 0.5,
+        "velocity_limit": 2.6175
+    },
+    "(left|right)_thumb_(proximal|distal)_joint": {
+        "friction_loss": 0.01,
+        "armature": 0.001,
+        "effort_limit": 1.1,
+        "velocity_limit": 2.5303
+    },
+    "(left|right)_(index|middle|ring|pinky)_(proximal|distal)_joint": {
+        "friction_loss": 0.01,
+        "armature": 0.001,
+        "effort_limit": 2.0,
+        "velocity_limit": 2.2685
+    }
+}
