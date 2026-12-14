@@ -19,13 +19,12 @@ hardware, and the real hardware when both are false. The switches select the
 Each ``${...}`` below is a xacro expression, written ``${{...}}`` in an f-string.
 """
 
+import argparse
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from lite_description import compose
-
-from . import robot_model
+from lite_description import compose, robot_model
 
 PACKAGE = "lite_description"
 XACRO_NS = "http://www.ros.org/wiki/xacro"
@@ -399,3 +398,15 @@ def generate(robot_dir: Path) -> list[Path]:
         (xacro_dir / name).write_text(text)
         written.append(xacro_dir / name)
     return written
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Generate the ROS 2 xacro of a robot from its URDF hub.")
+    parser.add_argument("robot", help="Variant name, under lite_description/robots/.")
+    args = parser.parse_args(argv)
+    for path in generate(robot_model.resolve_robot_dir(args.robot)):
+        print(f"Wrote {path}")
+
+
+if __name__ == "__main__":
+    main()

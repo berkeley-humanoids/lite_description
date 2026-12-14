@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 
 from lite_description import HANDS, HANDS_DIR, compose, get_hand_dir, get_mjcf_path, get_spec, get_urdf_path
+from lite_description import robot_model
 from lite_description.workflow import hand as hand_stages
-from lite_description.workflow import robot_model
 
 from .test_models import HAND_VARIANTS
 

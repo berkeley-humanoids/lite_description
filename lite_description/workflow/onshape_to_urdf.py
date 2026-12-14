@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import sys
 
-from . import robot_model
+from lite_description import robot_model
 
 
 def generate(robot_dir: Path, keep_assets: bool = False, convert: bool = False) -> list[Path]:

@@ -6,6 +6,7 @@ and the contact excludes are opt-in per variant. The URDF import of MuJoCo drops
 ``<mimic>``, so this stage adds a joint equality for each mimic joint.
 """
 
+import argparse
 import json
 from pathlib import Path
 import tempfile
@@ -19,7 +20,7 @@ except ModuleNotFoundError as error:
         "base install. Install it with `uv sync --extra cad`."
     ) from error
 
-from . import robot_model
+from lite_description import robot_model
 
 # The compiler settings of the URDF import. compile_mjcf sets meshdir to the meshes dir.
 COMPILER_OPTIONS = {"discardvisual": "false", "fusestatic": "false", "angle": "radian"}
@@ -218,3 +219,15 @@ def generate(robot_dir: Path) -> list[Path]:
     root = build(robot_dir / "urdf" / f"{robot}.urdf", robot_dir / "meshes" / "visual", joint_properties, physics,
                  robot_model.autogen_comment(robot))
     return [write(root, robot_dir / "mjcf" / f"{robot}.xml")]
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Compile the URDF hub of a robot into its MJCF.")
+    parser.add_argument("robot", help="Variant name, under lite_description/robots/.")
+    args = parser.parse_args(argv)
+    for path in generate(robot_model.resolve_robot_dir(args.robot)):
+        print(f"Wrote {path}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-"""The URDF parsing, joint lookups and file helpers that the generator stages share."""
+"""The URDF parsing, joint lookups and file helpers that the workflow stages share."""
 
 from collections.abc import Callable
 from pathlib import Path

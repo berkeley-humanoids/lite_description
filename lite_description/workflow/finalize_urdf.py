@@ -5,11 +5,12 @@ idempotent, and the MJCF has the CAD root link as its root. The description xacr
 ``base_link``.
 """
 
+import argparse
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from . import robot_model
+from lite_description import robot_model
 
 
 def set_limits(root: ET.Element, joint_properties: dict) -> None:
@@ -42,3 +43,15 @@ def generate(robot_dir: Path) -> list[Path]:
     ET.indent(tree, space="  ")
     tree.write(hub, encoding="utf-8", xml_declaration=True)
     return [hub]
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Finalize the URDF hub of a robot in place.")
+    parser.add_argument("robot", help="Variant name, under lite_description/robots/.")
+    args = parser.parse_args(argv)
+    for path in generate(robot_model.resolve_robot_dir(args.robot)):
+        print(f"Wrote {path}")
+
+
+if __name__ == "__main__":
+    main()

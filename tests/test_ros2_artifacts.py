@@ -10,8 +10,8 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from lite_description import HANDS, ROBOTS_DIR, VARIANTS, compose, get_urdf_path
-from lite_description.workflow import robot_model, urdf_to_xacro
+from lite_description import HANDS, ROBOTS_DIR, VARIANTS, compose, get_urdf_path, robot_model
+from lite_description.workflow import urdf_to_xacro
 
 ROS2_CONTROL_VARIANTS = sorted(path.parent.parent.name for path in ROBOTS_DIR.glob("*/cad/ros2_control.json"))
 

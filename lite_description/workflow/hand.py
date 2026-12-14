@@ -43,14 +43,16 @@ import xml.etree.ElementTree as ET
 from lite_description import HANDS, HANDS_DIR
 from lite_description.compose import SIDES, mount_link
 
-from . import finalize_urdf, robot_model, urdf_to_xacro
+from lite_description import robot_model
+
+from . import finalize_urdf, urdf_to_xacro
 
 PACKAGE_DIR = Path(__file__).parents[1]
 # The mass of a frame link, as onshape-to-robot writes it for a frame_ mate connector.
 FRAME_MASS = "1e-9"
 # The sources of the generated files. A change to one of them changes the output directory.
-GENERATOR_FILES = ["compose.py", *(f"workflow/{name}.py" for name in
-                                   ("hand", "finalize_urdf", "robot_model", "urdf_to_mjcf", "urdf_to_xacro"))]
+GENERATOR_FILES = ["compose.py", "robot_model.py", *(f"workflow/{name}.py" for name in
+                                                       ("hand", "finalize_urdf", "urdf_to_mjcf", "urdf_to_xacro"))]
 
 
 def cache_dir() -> Path:

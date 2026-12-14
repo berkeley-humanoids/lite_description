@@ -25,7 +25,7 @@ except ModuleNotFoundError as error:
         "the base install. Install it with `uv sync --extra cad`."
     ) from error
 
-from . import robot_model
+from lite_description import robot_model
 
 VERTICES = 32  # all hull vertices
 BOTTOM_VERTICES = 10  # of them on the sole plane
