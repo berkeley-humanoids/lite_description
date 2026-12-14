@@ -2,9 +2,9 @@
 
 Each robot path names a file inside the installed package. A URDF or MJCF reaches its meshes
 by a path relative to its own directory, so open the file where it lies instead of copying it
-out. The generated hand files are not in the package: the first use of a hand fetches it,
-from its vendor for a stock hand, and generates its files in the cache directory. A robot with a hand is written to the cache
-directory too, with absolute mesh paths.
+out. The first use of a hand generates its files in the cache directory, and downloads the
+vendor files of a stock hand. A robot with a hand is written to the cache directory too, with
+absolute mesh paths.
 """
 
 import os
@@ -14,8 +14,8 @@ import xml.etree.ElementTree as ET
 from lite_description import compose
 
 ROBOTS_DIR = Path(__file__).parent / "robots"
-VARIANTS = tuple(sorted(path.name for path in ROBOTS_DIR.iterdir() if path.is_dir()))
-HANDS_DIR = Path(__file__).parent / "hands"
+HANDS_DIR = ROBOTS_DIR / "hands"
+VARIANTS = tuple(sorted(path.name for path in ROBOTS_DIR.iterdir() if path.is_dir() and path != HANDS_DIR))
 HANDS = tuple(sorted(path.parent.name for path in HANDS_DIR.glob("*/config.json")))
 
 __all__ = [
@@ -73,9 +73,9 @@ def get_hand_dir(hand: str) -> Path:
     The root link of each side is the mount frame ``<side>_hand_mount``.
 
     For a stock hand, the first call downloads the vendor files at the commit in
-    ``hands/<hand>/config.json``. The first call generates the files in ``<cache>/hands/<hand>/``. Later calls use these files again,
-    until the inputs of the hand or the generator change. The MJCF is generated only if
-    ``mujoco`` is installed.
+    ``robots/hands/<hand>/config.json``. The first call generates the files in
+    ``<cache>/hands/<hand>/``. Later calls use these files again, until the inputs of the hand
+    or the generator change. The MJCF is generated only if ``mujoco`` is installed.
 
     Raises:
       ValueError: ``hand`` is not in ``HANDS``.

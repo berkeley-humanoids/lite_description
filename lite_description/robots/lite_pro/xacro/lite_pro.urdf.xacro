@@ -6,7 +6,7 @@
   <xacro:property name="hand" value="$(arg hand)"/>
   <xacro:include filename="$(find lite_description)/robots/lite_pro/xacro/lite_pro.description.xacro"/>
   <xacro:if value="${hand != 'none'}">
-    <xacro:include filename="$(find lite_description)/hands/${hand}/xacro/${hand}.xacro"/>
+    <xacro:include filename="$(find lite_description)/robots/hands/${hand}/xacro/${hand}.xacro"/>
   </xacro:if>
 
   <xacro:lite_pro_description/>

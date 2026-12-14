@@ -26,7 +26,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/lite_description/vendor
-          key: hands-pytest-${{ hashFiles('lite_description/hands/*/config.json') }}
+          key: hands-pytest-${{ hashFiles('lite_description/robots/hands/*/config.json') }}
 
       - name: Run pytest
         run: uv run pytest -v
@@ -54,7 +54,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/lite_description/vendor
-          key: hands-ros-${{ hashFiles('lite_description/hands/*/config.json') }}
+          key: hands-ros-${{ hashFiles('lite_description/robots/hands/*/config.json') }}
 
       - name: colcon build lite_description
         shell: bash

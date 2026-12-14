@@ -9,7 +9,7 @@ The three files in ``xacro/`` split as in ros2_control_demos:
   selects a backend.
 * ``<robot>.urdf.xacro``: the assembly, which declares the args and calls the two macros.
   A variant with a mount frame at each wrist also has the ``hand`` arg, which attaches
-  ``hands/<hand>/xacro/<hand>.xacro``.
+  ``robots/hands/<hand>/xacro/<hand>.xacro``.
 
 A variant without ``ros2_control.json`` gets no hardware file. The backend switches follow
 the Universal Robots description: one boolean for each backend that is not the real
@@ -128,7 +128,7 @@ def build_hand_xacro(roots: dict[str, ET.Element], hand: str, banner: str) -> st
         macro = ET.SubElement(
             robot_element,
             f"{{{XACRO_NS}}}macro",
-            {"name": f"{hand}_{side}", "params": f"mesh_root:=package://{PACKAGE}/hands/{hand}/meshes/visual"},
+            {"name": f"{hand}_{side}", "params": f"mesh_root:=package://{PACKAGE}/robots/hands/{hand}/meshes/visual"},
         )
         mount = compose.mount_link(side)
         # A comment has a function as its tag.
@@ -324,7 +324,7 @@ def build_ros2_control_xacro(robot: str, ros2_control: dict, limits: dict) -> st
 # ---------------------------------------------------------------------------
 
 
-# The hand arg: "none", or the name of a directory under hands/.
+# The hand arg: "none", or the name of a directory under robots/hands/.
 HAND_ARG = "hand"
 
 
@@ -344,10 +344,11 @@ def build_assembly_xacro(robot: str, ros2_control: dict | None, takes_hand: bool
     calls = f"  <xacro:{robot}_description/>"
     if takes_hand:
         selected = f"${{{HAND_ARG} != 'none'}}"
+        hand_xacro = f"$(find {PACKAGE})/robots/hands/${{{HAND_ARG}}}/xacro/${{{HAND_ARG}}}.xacro"
         includes = (
             f'  <xacro:property name="{HAND_ARG}" value="$(arg {HAND_ARG})"/>\n{includes}\n'
             f'  <xacro:if value="{selected}">\n'
-            f'    <xacro:include filename="$(find {PACKAGE})/hands/${{{HAND_ARG}}}/xacro/${{{HAND_ARG}}}.xacro"/>\n'
+            f'    <xacro:include filename="{hand_xacro}"/>\n'
             f'  </xacro:if>'
         )
         hand_calls = "\n".join(f'    <xacro:call macro="${{{HAND_ARG}}}_{side}"/>' for side in compose.SIDES)
