@@ -34,6 +34,16 @@ Each image shows the visual meshes (left) and the colliders (right).
 
 In the MJCF, a "free" root body has a free joint, and a "fixed" root body is fixed to the world.
 
+## Hands
+
+Git holds only the inputs of each stock hand. The first use of a hand downloads the vendor URDF and meshes, and generates the hand files in the cache directory. You attach a hand to a variant when you load the variant, so a new hand needs no new variant. `lite` and `lite_pro` have a mount frame at each wrist and take a hand. See [Hands](docs/hands.md).
+
+| Hand | Joints per side | Actuated per side | Mass per side |
+|---|---|---|---|
+| `revo2` (BrainCo Revo 2) | 11 | 6 | 0.39 kg |
+
+<img src="docs/images/revo2.png" height="180" alt="The right Revo 2 hand: the visual meshes on the left, and the capsule colliders on the right.">
+
 ## Use
 
 ### Python: MuJoCo, mjlab and Isaac Lab
@@ -48,6 +58,16 @@ from lite_description import get_mjcf_path, get_urdf_path
 
 model = mujoco.MjModel.from_xml_path(str(get_mjcf_path("lite_biped")))  # MuJoCo, mjlab
 urdf_path = get_urdf_path("lite")                                      # Isaac Lab
+```
+
+To attach a hand, give its name. Each call writes the robot with the hand to the cache directory and returns the path. The first use of a hand needs network access. `get_spec` returns a `mujoco.MjSpec`, for an mjlab `spec_fn`:
+
+```python
+from lite_description import get_mjcf_path, get_spec, get_urdf_path
+
+mjcf_path = get_mjcf_path("lite", hand="revo2")
+urdf_path = get_urdf_path("lite", hand="revo2")
+spec = get_spec("lite", hand="revo2")
 ```
 
 The package has no dependencies, so the example also needs `mujoco`. `VARIANTS` lists the variant names, and a name that is not in `VARIANTS` raises `ValueError`. Each URDF and MJCF finds its meshes by a relative path, so load each file where it is. The `uv.lock` of your project pins the commit, so the assets change only when you upgrade `lite-description`. `lite_description.actuators` has the actuator spec tables and the BeyondMimic formulas for the PD gains.
@@ -82,10 +102,12 @@ xacro $(ros2 pkg prefix --share lite_description)/robots/lite_biped/xacro/lite_b
 
 The mesh paths use `package://lite_description/robots/<variant>/meshes/visual/`. For the hardware backends, see [ros2_control](docs/ros2_control.md).
 
+To attach a hand to `lite` or `lite_pro`, add the `hand` arg, for example `hand:=revo2`. The default is `none`. The build downloads each hand, so `colcon build` needs network access. To build without hands, pass `--cmake-args -DLITE_DESCRIPTION_HANDS=OFF`.
+
 ## Conventions
 
 - Frames: x forward, y left, z up ([REP 103](https://www.ros.org/reps/rep-0103.html)). Units are SI, and angles are in radians.
-- Joint names: `[<side>_]<part>_<axis>`, for example `left_knee_pitch` and `waist_yaw`. Finger joints are `<side>_finger<n>_j<k>`.
+- Joint names: `[<side>_]<part>_<axis>`, for example `left_knee_pitch` and `waist_yaw`. Finger joints are `<side>_finger<n>_j<k>`. A hand keeps the joint names of its vendor, for example `right_index_proximal_joint`.
 - `base_link`: only the xacro adds it, for ROS and KDL.
 - MJCF geom groups: the visual meshes are in group 1 and the colliders are in group 3. The MuJoCo viewer hides group 3 by default.
 - MJCF actuators: each actuated joint has one `<position>` actuator, with the effort limit as its `forcerange`. The actuators keep the MuJoCo default gains, `kp` 1 and `kv` 0. Thus set `kp` and `kv` on the actuators before you simulate.
@@ -99,10 +121,11 @@ The mesh paths use `package://lite_description/robots/<variant>/meshes/visual/`.
 
 ## Documentation
 
+- [Hands](docs/hands.md): the mount frames, the attachment of a hand, the download and how to add a hand.
 - [Colliders](docs/colliders.md): the collider design, collider selection and the optional sole hull.
 - [ros2_control](docs/ros2_control.md): the hardware backends and the xacro args.
 - [Generation](docs/generation.md): the generator, collider editing, the README images and the tests.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). This repository holds no hand meshes. The download of a hand includes the vendor license, and the Revo 2 meshes are under the Apache License 2.0.
