@@ -50,6 +50,10 @@ def contacts_with(model: mujoco.MjModel, data: mujoco.MjData, bodies: set[int]) 
     return found
 
 
+def test_lite_and_lite_pro_take_a_hand():
+    assert {"lite", "lite_pro"} <= set(HAND_VARIANTS)
+
+
 @pytest.mark.parametrize(("hand", "side"), HAND_SIDES)
 def test_root_link_is_the_mount_frame(hand, side):
     assert robot_model.root_link(hand_urdf(hand, side)) == compose.mount_link(side)
