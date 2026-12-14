@@ -17,7 +17,7 @@ Each mount frame follows this convention:
 - +x points out of the palm, in the direction that the fingers close.
 - +y is z × x. Thus +y points toward the thumb of a right hand, and toward the little finger of a left hand.
 
-`lite` and `lite_pro` take a hand. Their CAD does not have the mate connectors yet. Thus each URDF has the two frames, added by hand 40 mm out from the wrist pitch axis. At that distance, a hand base clears the wrist at each pitch angle. An export from Onshape overwrites the hand-added frames. The CAD also still has the 5-finger placeholder hands. The placeholder hand has a visual mesh but no colliders, because `cad/scad/` has no scad file for the hand link. Thus an attached hand overlaps the placeholder only visually, until the CAD export replaces the placeholder with the adapter.
+`lite` and `lite_pro` take a hand. Their CAD has the two mate connectors on the forearm axis, 40 mm out from the wrist center. At that distance, the Revo 2 base clears the wrist links by at least 3.8 mm in each wrist pose. The CAD also still has the 5-finger placeholder hands. The placeholder hand has a visual mesh but no colliders, because `cad/scad/` has no scad file for the hand link. Thus an attached hand overlaps the placeholder only visually, until the CAD export replaces the placeholder with the adapter.
 
 ## How the attachment works
 
