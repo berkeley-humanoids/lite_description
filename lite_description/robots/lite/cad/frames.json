@@ -1,5 +1,4 @@
 {
-    "_note": "See docs/frames.md. The reference pose is the A pose.",
     "reference_pose": {
         "left_shoulder_pitch": 0,
         "left_shoulder_roll": -90,
