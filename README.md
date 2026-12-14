@@ -25,8 +25,8 @@ Each image shows the visual meshes (left) and the colliders (right).
 
 | Variant | Body | DoF | Root | `ros2_control` |
 |---|---|---|---|---|
-| `lite` | Full body: legs, 1-DoF waist, arms, neck, 5-finger hands | 72 | `pelvis`, fixed | Model only |
-| `lite_pro` | Full body: legs, 3-DoF waist, arms, neck, 5-finger hands | 74 | `pelvis`, fixed | Model only |
+| `lite` | Full body: legs, 1-DoF waist, arms, neck | 32 | `pelvis`, fixed | Model only |
+| `lite_pro` | Full body: legs, 3-DoF waist, arms, neck | 34 | `pelvis`, fixed | Model only |
 | `lite_biped` | V2 legs: 3-DoF hip, knee, 3-DoF ankle, and the battery chest | 14 | `pelvis`, free | RobStride, 2 CAN buses, base IMU |
 | `lite_biped_alpha` | `lite_biped` with a flat debug foot | 14 | `pelvis`, free | RobStride, 2 CAN buses, base IMU |
 | `lite_dummy` | V1 upper body: arms, neck | 17 | `chest`, fixed | RobStride, 2 CAN buses |
@@ -36,13 +36,15 @@ In the MJCF, a "free" root body has a free joint, and a "fixed" root body is fix
 
 ## Hands
 
-Git holds only the inputs of each stock hand. The first use of a hand downloads the vendor URDF and meshes, and generates the hand files in the cache directory. You attach a hand to a variant when you load the variant, so a new hand needs no new variant. `lite` and `lite_pro` have a mount frame at each wrist and take a hand. See [Hands](docs/hands.md).
+A robot variant has no hands. You attach a hand to a variant when you load the variant, so a new hand needs no new variant. `lite` and `lite_pro` have a mount frame at each wrist and take a hand. Git holds only the inputs of a stock hand, and the first use of a stock hand downloads the vendor URDF and meshes. The first use of each hand generates the hand files in the cache directory. See [Hands](docs/hands.md).
 
 | Hand | Joints per side | Actuated per side | Mass per side |
 |---|---|---|---|
+| `pointing` (rigid, index finger out) | 0 | 0 | 0.052 kg |
+| `relaxed` (rigid, relaxed pose) | 0 | 0 | 0.052 kg |
 | `revo2` (BrainCo Revo 2) | 11 | 6 | 0.39 kg |
 
-<img src="docs/images/revo2.png" height="180" alt="The right Revo 2 hand: the visual meshes on the left, and the capsule colliders on the right.">
+<img src="docs/images/relaxed.png" height="180" alt="The right relaxed hand: the visual mesh on the left, and the capsule colliders on the right."> <img src="docs/images/pointing.png" height="180" alt="The right pointing hand: the visual mesh on the left, and the capsule colliders on the right."> <img src="docs/images/revo2.png" height="180" alt="The right Revo 2 hand: the visual meshes on the left, and the capsule colliders on the right.">
 
 ## Use
 
@@ -60,7 +62,7 @@ model = mujoco.MjModel.from_xml_path(str(get_mjcf_path("lite_biped")))  # MuJoCo
 urdf_path = get_urdf_path("lite")                                      # Isaac Lab
 ```
 
-To attach a hand, give its name. Each call writes the robot with the hand to the cache directory and returns the path. The first use of a hand needs network access. `get_spec` returns a `mujoco.MjSpec`, for an mjlab `spec_fn`:
+To attach a hand, give its name. Each call writes the robot with the hand to the cache directory and returns the path. The first use of a stock hand needs network access. `get_spec` returns a `mujoco.MjSpec`, for an mjlab `spec_fn`:
 
 ```python
 from lite_description import get_mjcf_path, get_spec, get_urdf_path
@@ -102,12 +104,12 @@ xacro $(ros2 pkg prefix --share lite_description)/robots/lite_biped/xacro/lite_b
 
 The mesh paths use `package://lite_description/robots/<variant>/meshes/visual/`. For the hardware backends, see [ros2_control](docs/ros2_control.md).
 
-To attach a hand to `lite` or `lite_pro`, add the `hand` arg, for example `hand:=revo2`. The default is `none`. The build downloads each hand, so `colcon build` needs network access. To build without hands, pass `--cmake-args -DLITE_DESCRIPTION_HANDS=OFF`.
+To attach a hand to `lite` or `lite_pro`, add the `hand` arg, for example `hand:=revo2`. The default is `none`. The build downloads each stock hand, so `colcon build` needs network access. To build without hands, pass `--cmake-args -DLITE_DESCRIPTION_HANDS=OFF`.
 
 ## Conventions
 
 - Frames: x forward, y left, z up ([REP 103](https://www.ros.org/reps/rep-0103.html)). Units are SI, and angles are in radians.
-- Joint names: `[<side>_]<part>_<axis>`, for example `left_knee_pitch` and `waist_yaw`. Finger joints are `<side>_finger<n>_j<k>`. A hand keeps the joint names of its vendor, for example `right_index_proximal_joint`.
+- Joint names: `[<side>_]<part>_<axis>`, for example `left_knee_pitch` and `waist_yaw`. A hand keeps the joint names of its vendor, for example `right_index_proximal_joint`.
 - `base_link`: only the xacro adds it, for ROS and KDL.
 - MJCF geom groups: the visual meshes are in group 1 and the colliders are in group 3. The MuJoCo viewer hides group 3 by default.
 - MJCF actuators: each actuated joint has one `<position>` actuator, with the effort limit as its `forcerange`. The actuators keep the MuJoCo default gains, `kp` 1 and `kv` 0. Thus set `kp` and `kv` on the actuators before you simulate.
@@ -128,4 +130,4 @@ To attach a hand to `lite` or `lite_pro`, add the `hand` arg, for example `hand:
 
 ## License
 
-[MIT](LICENSE). This repository holds no hand meshes. The download of a hand includes the vendor license, and the Revo 2 meshes are under the Apache License 2.0.
+[MIT](LICENSE). This repository holds no vendor hand meshes. The download of a stock hand includes the vendor license, and the Revo 2 meshes are under the Apache License 2.0.

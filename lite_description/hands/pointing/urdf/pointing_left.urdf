@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The left pointing hand. The link frame is on the mount convention: z toward the fingertips, x out of the palm. -->
+<robot name="pointing_left">
+  <link name="left_pointing_hand">
+    <inertial>
+      <origin xyz="0.00343658 -0.00377962 0.0420025" rpy="0 0 0" />
+      <mass value="0.052" />
+      <inertia ixx="4.401e-05" ixy="1.7772e-06" ixz="-1.3828e-06" iyy="3.4418e-05" iyz="9.9276e-07" izz="1.862e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.57079633 0" />
+      <geometry>
+        <mesh filename="package://pointing/meshes/left_hand_pointing.stl" />
+      </geometry>
+      <material name="left_pointing_hand_material">
+        <color rgba="0.933333 0.933333 0.933333 1" />
+      </material>
+    </visual>
+  </link>
+</robot>

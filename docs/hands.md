@@ -1,9 +1,11 @@
 # Hands
 
-A hand is not part of a robot variant. Git holds only the inputs of each hand, in `lite_description/hands/<hand>/`. The first use of a hand downloads the vendor URDF and meshes, and generates the hand files in the cache directory. You attach a hand to a variant when you load the variant. Thus a new hand needs no new variant, and the repository holds no copy of the vendor files.
+A hand is not part of a robot variant. The inputs of each hand are in `lite_description/hands/<hand>/`. A stock hand comes from its vendor. Git holds only its inputs, and the first use of the hand downloads the vendor URDF and meshes. Thus the repository holds no copy of the vendor files. A hand without a vendor, such as `relaxed` or `pointing`, has its URDFs and meshes in `hands/<hand>/` too. The first use of each hand generates the hand files in the cache directory. You attach a hand to a variant when you load the variant. Thus a new hand needs no new variant.
 
 | Hand | Joints per side | Actuated per side | Mass per side | Source |
 |---|---|---|---|---|
+| `pointing` | 0 | 0 | 0.052 kg | Onshape export of a rigid hand that points with the index finger, 2026-12-14 |
+| `relaxed` | 0 | 0 | 0.052 kg | Onshape export of a rigid hand in a relaxed pose, 2026-12-14 |
 | `revo2` | 11 | 6 | 0.39 kg | BrainCo [revo2_description](https://github.com/BrainCoTech/revo2_description) 1.1.1 |
 
 ## Mount frames
@@ -17,7 +19,7 @@ Each mount frame follows this convention:
 - +x points out of the palm, in the direction that the fingers close.
 - +y is z × x. Thus +y points toward the thumb of a right hand, and toward the little finger of a left hand.
 
-`lite` and `lite_pro` take a hand. Their CAD has the two mate connectors on the forearm axis, 40 mm out from the wrist center. At that distance, the Revo 2 base clears the wrist links by at least 3.8 mm in each wrist pose. The CAD also still has the 5-finger placeholder hands. The placeholder hand has a visual mesh but no colliders, because `cad/scad/` has no scad file for the hand link. Thus an attached hand overlaps the placeholder only visually, until the CAD export replaces the placeholder with the adapter.
+`lite` and `lite_pro` take a hand. Their CAD has the two mate connectors on the forearm axis, 40 mm out from the wrist center. At that distance, the Revo 2 base clears the wrist links by at least 3.8 mm in each wrist pose. The CAD also has 5-finger placeholder hands, which the URDF leaves out. Thus the wrists of `lite` and `lite_pro` are bare, and the hand link holds only the wrist bracket. For a rigid hand without joints, attach `relaxed` or `pointing`.
 
 ## How the attachment works
 
@@ -45,7 +47,7 @@ hand_dir = get_hand_dir("revo2")                                               #
 
 `get_urdf_path` and `get_mjcf_path` write the robot with the hand to `<cache>/<variant>_<hand>.urdf` or `<cache>/<variant>_<hand>.xml` at each call, and return the path. `<cache>` is `$XDG_CACHE_HOME/lite_description`, or `~/.cache/lite_description`. The written file has absolute mesh paths, so it loads where it is.
 
-`get_hand_dir` returns the directory of the hand files: `urdf/<hand>_<side>.urdf`, `mjcf/<hand>_<side>.xml`, `xacro/<hand>.xacro`, `meshes/visual/` and the vendor `LICENSE`. The root link of each side is the mount frame.
+`get_hand_dir` returns the directory of the hand files: `urdf/<hand>_<side>.urdf`, `mjcf/<hand>_<side>.xml`, `xacro/<hand>.xacro`, `meshes/visual/` and, for a stock hand, the vendor `LICENSE`. The root link of each side is the mount frame.
 
 `HANDS` lists the hand names. An unknown hand raises `ValueError`, and so does a variant without mount frames. `get_spec`, and `get_mjcf_path` with a hand, need `mujoco`. `get_urdf_path` and `get_hand_dir` need no dependency.
 
@@ -55,47 +57,60 @@ In ROS, expand the xacro with the `hand` arg:
 xacro $(ros2 pkg prefix --share lite_description)/robots/lite/xacro/lite.urdf.xacro hand:=revo2
 ```
 
-The ament build downloads each hand and installs the URDF, the xacro and the meshes of the hand to `share/lite_description/hands/<hand>/`. The mesh paths of a hand use `package://lite_description/hands/<hand>/meshes/visual/`. The hand joints have no `ros2_control` interfaces.
+The ament build fetches each hand and installs the URDF, the xacro and the meshes of the hand to `share/lite_description/hands/<hand>/`. The mesh paths of a hand use `package://lite_description/hands/<hand>/meshes/visual/`. The hand joints have no `ros2_control` interfaces.
 
 ## Download and cache
 
-The first use of a hand downloads three kinds of vendor files from `raw.githubusercontent.com`, at the commit in `config.json`:
+The first use of a stock hand downloads three kinds of vendor files from `raw.githubusercontent.com`, at the commit in `config.json`:
 
 - the URDF of each side
 - the visual meshes of the URDFs
 - the license file
 
-The download goes to `<cache>/vendor/<repository>/<commit>/`, once for each commit. Then the stages generate the hand files in `<cache>/hands/<hand>/<stamp>/`. The stamp is a digest of the input files of the hand and of the generator source. Thus an edit of an input file, or an upgrade of `lite-description`, gives a new directory, and the hand files in the cache are never stale.
+The download goes to `<cache>/vendor/<repository>/<commit>/`, once for each commit. Then the stages generate the hand files in `<cache>/hands/<hand>/<stamp>/`. The stamp is a digest of the files in `hands/<hand>/` and of the generator source. Thus an edit of an input file, or an upgrade of `lite-description`, gives a new directory, and the hand files in the cache are never stale.
 
-The first use of a hand needs network access. Later uses read the cache and work offline. To use a hand on a computer without network access, copy `<cache>/vendor/` from a computer that has the download.
+The first use of a stock hand needs network access. Later uses read the cache and work offline. To use a hand on a computer without network access, copy `<cache>/vendor/` from a computer that has the download.
 
-The ament build downloads the vendor files too, so `colcon build` needs network access. To build without hands, pass `--cmake-args -DLITE_DESCRIPTION_HANDS=OFF`. Then the package has no hand files, and the xacro fails with `hand:=<hand>`.
+The ament build downloads the vendor files of each stock hand too, so `colcon build` needs network access. To build without hands, pass `--cmake-args -DLITE_DESCRIPTION_HANDS=OFF`. Then the package has no hand files, and the xacro fails with `hand:=<hand>`.
 
 ## Joint names
 
-A hand keeps the joint and link names of the vendor URDF, for example `right_index_proximal_joint` and `right_base_link`. Thus the names match the vendor driver. These names do not follow the `<side>_<part>_<axis>` rule of the robot joints.
+A stock hand keeps the joint and link names of the vendor URDF, for example `right_index_proximal_joint` and `right_base_link`. Thus the names match the vendor driver. These names do not follow the `<side>_<part>_<axis>` rule of the robot joints.
 
 ## Add a hand
 
 1. Make the directory `lite_description/hands/<hand>/` with these files:
-   - `config.json`: the vendor repository, the commit, the license file, the URDF path of each side, and the pose of the base link of the hand in each mount frame.
+   - `config.json`: for a stock hand, the vendor repository, the commit and the license file. For each hand, the URDF path of each side, and the pose of the base link of the hand in each mount frame.
    - `joint_properties.json`: the armature, friction loss, effort limit and velocity limit of each joint.
    - `colliders.json`: the primitive colliders of each link.
    - `physics.json`: the contact excludes of each side.
-2. Load a variant with the hand, for example `get_mjcf_path("lite", "<hand>")`. The first load downloads the vendor files and generates the hand files.
-3. Render the images again. See [Generation](generation.md#render-the-images).
-4. Run the tests. The tests compose each variant that takes a hand with each hand.
+2. For a hand without a vendor, put the URDF and the meshes of each side in `hands/<hand>/`.
+3. Load a variant with the hand, for example `get_mjcf_path("lite", "<hand>")`. The first load fetches the hand and generates the hand files.
+4. Render the images again. See [Generation](generation.md#render-the-images).
+5. Run the tests. The tests compose each variant that takes a hand with each hand.
 
-Each mesh of the vendor URDF must have a path of the form `package://<package>/<path>`. The fetch stage downloads the mesh at `<path>` from the root of the vendor repository.
+Each mesh of a source URDF must have a path of the form `package://<package>/<path>`. For a stock hand, the fetch stage downloads the mesh at `<path>` from the root of the vendor repository. For a hand without a vendor, `<path>` is relative to `hands/<hand>/`.
 
 | Stage | Reads | Writes |
 |---|---|---|
-| `fetch` | `config.json`, the vendor repository | `urdf/<hand>_<side>.urdf`, `meshes/visual/`, `LICENSE` |
+| `fetch` | `config.json`, the vendor repository or `hands/<hand>/` | `urdf/<hand>_<side>.urdf`, `meshes/visual/`, the vendor `LICENSE` |
 | `urdf` | `urdf/<hand>_<side>.urdf`, `config.json`, `joint_properties.json`, `colliders.json` | `urdf/<hand>_<side>.urdf`, in place |
 | `mjcf` | `urdf/<hand>_<side>.urdf`, `joint_properties.json`, `physics.json` | `mjcf/<hand>_<side>.xml` |
 | `xacro` | `urdf/<hand>_<side>.urdf` | `xacro/<hand>.xacro` |
 
 The fetch stage keeps only the visual meshes, because the urdf stage replaces the collision meshes of the vendor with the primitives of `colliders.json`. The mjcf stage runs only if MuJoCo is installed. After you edit an input file, the next load generates the hand again.
+
+## Relaxed and pointing
+
+<img src="images/relaxed.png" height="240" alt="The right relaxed hand: the visual mesh on the left, and the capsule colliders on the right."> <img src="images/pointing.png" height="240" alt="The right pointing hand: the visual mesh on the left, and the capsule colliders on the right.">
+
+The images show the right side of each hand: the visual mesh (left) and the colliders (right). `relaxed` is a hand in a relaxed pose. `pointing` is a fist with the index finger out.
+
+- Source: one rigid Onshape part for each side, from the exports `<side>_hand_relaxed.zip` and `<side>_hand_pointing.zip` of 2026-12-14. `hands/<hand>/` holds the two meshes and a URDF for each side. The hands have no joints.
+- Mount pose: identity on both sides. The origin of each mesh is at the center of the wrist face, within 2 mm. In the mesh, the fingers point along −x (left) or +x (right), and the palm faces +z. The URDF of each side turns the mesh onto the mount convention.
+- Inertia: Onshape has no material for the part. It gives the part the mass of its volume at 1 kg/m³: 0.12 g for the 115 cm³ of `relaxed`, and 0.09 g for the 93 cm³ of `pointing`. The URDF keeps the inertia of the mesh at uniform density, scaled to 52 g. 52 g is the mass of the placeholder palm and fingers of the CAD, so the attached hand does not change the mass of the robot.
+- Colliders: 6 capsules for each hand. Two capsules run along the palm, and one covers the mound at the base of the thumb. On `relaxed`, two capsules lie across the curled fingers, and one covers the thumb. On `pointing`, one capsule lies across the fist, one covers the thumb, and one covers the index finger. A random search placed the capsules, as for the palm of the Revo 2, to keep the surface of the mesh inside them and the empty volume small. The capsule of the index finger then ends at the fingertip of the mesh. 2.4% of the surface of `relaxed` and 1.5% of the surface of `pointing` lie more than 3 mm outside the capsules. Through the elbow and wrist ranges of `lite` and `lite_pro`, no hand collider touches a robot collider.
+- Contact excludes: none. The hand is one body, and the attachment excludes the contacts between the hand and the robot link that carries the mount.
 
 ## Revo 2
 

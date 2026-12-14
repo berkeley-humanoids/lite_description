@@ -1,0 +1,199 @@
+{
+    "_comment": "The colliders of each link, in the link frame: a cylinder of [radius, length] (m) that the mjcf stage makes a capsule. Six capsules approximate the visual mesh: two along the palm, one for the mound at the base of the thumb, two across the curled fingers and one for the thumb. A random search placed the capsules, to keep the surface of the mesh inside them and the empty volume small, as for the palm of the Revo 2. The positions and radii have a 0.5 mm resolution. The left hand mirrors the right hand.",
+    "left_relaxed_hand": [
+        {
+            "cylinder": [
+                0.013,
+                0.0642
+            ],
+            "xyz": [
+                -0.00025,
+                0.01375,
+                0.04075
+            ],
+            "rpy": [
+                0.0,
+                0.2281,
+                1.5363
+            ]
+        },
+        {
+            "cylinder": [
+                0.017,
+                0.0528
+            ],
+            "xyz": [
+                0.0025,
+                -0.00825,
+                0.03975
+            ],
+            "rpy": [
+                0.0,
+                0.1009,
+                2.4228
+            ]
+        },
+        {
+            "cylinder": [
+                0.0135,
+                0.0188
+            ],
+            "xyz": [
+                0.015,
+                -0.0225,
+                0.03175
+            ],
+            "rpy": [
+                0.0,
+                0.3805,
+                -1.5708
+            ]
+        },
+        {
+            "cylinder": [
+                0.01,
+                0.0401
+            ],
+            "xyz": [
+                0.00925,
+                0.00325,
+                0.0915
+            ],
+            "rpy": [
+                0.0,
+                1.5209,
+                -1.7339
+            ]
+        },
+        {
+            "cylinder": [
+                0.0075,
+                0.0275
+            ],
+            "xyz": [
+                0.022,
+                -0.00225,
+                0.10625
+            ],
+            "rpy": [
+                0.0,
+                1.5526,
+                -1.6071
+            ]
+        },
+        {
+            "cylinder": [
+                0.0075,
+                0.0744
+            ],
+            "xyz": [
+                0.02125,
+                -0.03475,
+                0.04025
+            ],
+            "rpy": [
+                0.0,
+                0.6872,
+                -1.3027
+            ]
+        }
+    ],
+    "right_relaxed_hand": [
+        {
+            "cylinder": [
+                0.013,
+                0.0642
+            ],
+            "xyz": [
+                -0.00025,
+                -0.01375,
+                0.04075
+            ],
+            "rpy": [
+                0.0,
+                0.2281,
+                -1.5363
+            ]
+        },
+        {
+            "cylinder": [
+                0.017,
+                0.0528
+            ],
+            "xyz": [
+                0.0025,
+                0.00825,
+                0.03975
+            ],
+            "rpy": [
+                0.0,
+                0.1009,
+                -2.4228
+            ]
+        },
+        {
+            "cylinder": [
+                0.0135,
+                0.0188
+            ],
+            "xyz": [
+                0.015,
+                0.0225,
+                0.03175
+            ],
+            "rpy": [
+                0.0,
+                0.3805,
+                1.5708
+            ]
+        },
+        {
+            "cylinder": [
+                0.01,
+                0.0401
+            ],
+            "xyz": [
+                0.00925,
+                -0.00325,
+                0.0915
+            ],
+            "rpy": [
+                0.0,
+                1.5209,
+                1.7339
+            ]
+        },
+        {
+            "cylinder": [
+                0.0075,
+                0.0275
+            ],
+            "xyz": [
+                0.022,
+                0.00225,
+                0.10625
+            ],
+            "rpy": [
+                0.0,
+                1.5526,
+                1.6071
+            ]
+        },
+        {
+            "cylinder": [
+                0.0075,
+                0.0744
+            ],
+            "xyz": [
+                0.02125,
+                0.03475,
+                0.04025
+            ],
+            "rpy": [
+                0.0,
+                0.6872,
+                1.3027
+            ]
+        }
+    ]
+}

@@ -27,26 +27,6 @@
     <mesh name="left_wrist_yaw_visual" content_type="model/stl" file="left_wrist_yaw_visual.stl" />
     <mesh name="left_wrist_roll_visual" content_type="model/stl" file="left_wrist_roll_visual.stl" />
     <mesh name="left_hand_visual" content_type="model/stl" file="left_hand_visual.stl" />
-    <mesh name="left_finger1_j1_visual" content_type="model/stl" file="left_finger1_j1_visual.stl" />
-    <mesh name="left_finger1_j2_visual" content_type="model/stl" file="left_finger1_j2_visual.stl" />
-    <mesh name="left_finger1_j3_visual" content_type="model/stl" file="left_finger1_j3_visual.stl" />
-    <mesh name="left_finger1_j4_visual" content_type="model/stl" file="left_finger1_j4_visual.stl" />
-    <mesh name="left_finger2_j1_visual" content_type="model/stl" file="left_finger2_j1_visual.stl" />
-    <mesh name="left_finger2_j2_visual" content_type="model/stl" file="left_finger2_j2_visual.stl" />
-    <mesh name="left_finger2_j3_visual" content_type="model/stl" file="left_finger2_j3_visual.stl" />
-    <mesh name="left_finger2_j4_visual" content_type="model/stl" file="left_finger2_j4_visual.stl" />
-    <mesh name="left_finger3_j1_visual" content_type="model/stl" file="left_finger3_j1_visual.stl" />
-    <mesh name="left_finger3_j2_visual" content_type="model/stl" file="left_finger3_j2_visual.stl" />
-    <mesh name="left_finger3_j3_visual" content_type="model/stl" file="left_finger3_j3_visual.stl" />
-    <mesh name="left_finger3_j4_visual" content_type="model/stl" file="left_finger3_j4_visual.stl" />
-    <mesh name="left_finger4_j1_visual" content_type="model/stl" file="left_finger4_j1_visual.stl" />
-    <mesh name="left_finger4_j2_visual" content_type="model/stl" file="left_finger4_j2_visual.stl" />
-    <mesh name="left_finger4_j3_visual" content_type="model/stl" file="left_finger4_j3_visual.stl" />
-    <mesh name="left_finger4_j4_visual" content_type="model/stl" file="left_finger4_j4_visual.stl" />
-    <mesh name="left_finger5_j1_visual" content_type="model/stl" file="left_finger5_j1_visual.stl" />
-    <mesh name="left_finger5_j2_visual" content_type="model/stl" file="left_finger5_j2_visual.stl" />
-    <mesh name="left_finger5_j3_visual" content_type="model/stl" file="left_finger5_j3_visual.stl" />
-    <mesh name="left_finger5_j4_visual" content_type="model/stl" file="left_finger5_j4_visual.stl" />
     <mesh name="right_shoulder_pitch_visual" content_type="model/stl" file="right_shoulder_pitch_visual.stl" />
     <mesh name="right_shoulder_roll_visual" content_type="model/stl" file="right_shoulder_roll_visual.stl" />
     <mesh name="right_shoulder_yaw_visual" content_type="model/stl" file="right_shoulder_yaw_visual.stl" />
@@ -54,26 +34,6 @@
     <mesh name="right_wrist_yaw_visual" content_type="model/stl" file="right_wrist_yaw_visual.stl" />
     <mesh name="right_wrist_roll_visual" content_type="model/stl" file="right_wrist_roll_visual.stl" />
     <mesh name="right_hand_visual" content_type="model/stl" file="right_hand_visual.stl" />
-    <mesh name="right_finger1_j1_visual" content_type="model/stl" file="right_finger1_j1_visual.stl" />
-    <mesh name="right_finger1_j2_visual" content_type="model/stl" file="right_finger1_j2_visual.stl" />
-    <mesh name="right_finger1_j3_visual" content_type="model/stl" file="right_finger1_j3_visual.stl" />
-    <mesh name="right_finger1_j4_visual" content_type="model/stl" file="right_finger1_j4_visual.stl" />
-    <mesh name="right_finger2_j1_visual" content_type="model/stl" file="right_finger2_j1_visual.stl" />
-    <mesh name="right_finger2_j2_visual" content_type="model/stl" file="right_finger2_j2_visual.stl" />
-    <mesh name="right_finger2_j3_visual" content_type="model/stl" file="right_finger2_j3_visual.stl" />
-    <mesh name="right_finger2_j4_visual" content_type="model/stl" file="right_finger2_j4_visual.stl" />
-    <mesh name="right_finger3_j1_visual" content_type="model/stl" file="right_finger3_j1_visual.stl" />
-    <mesh name="right_finger3_j2_visual" content_type="model/stl" file="right_finger3_j2_visual.stl" />
-    <mesh name="right_finger3_j3_visual" content_type="model/stl" file="right_finger3_j3_visual.stl" />
-    <mesh name="right_finger3_j4_visual" content_type="model/stl" file="right_finger3_j4_visual.stl" />
-    <mesh name="right_finger4_j1_visual" content_type="model/stl" file="right_finger4_j1_visual.stl" />
-    <mesh name="right_finger4_j2_visual" content_type="model/stl" file="right_finger4_j2_visual.stl" />
-    <mesh name="right_finger4_j3_visual" content_type="model/stl" file="right_finger4_j3_visual.stl" />
-    <mesh name="right_finger4_j4_visual" content_type="model/stl" file="right_finger4_j4_visual.stl" />
-    <mesh name="right_finger5_j1_visual" content_type="model/stl" file="right_finger5_j1_visual.stl" />
-    <mesh name="right_finger5_j2_visual" content_type="model/stl" file="right_finger5_j2_visual.stl" />
-    <mesh name="right_finger5_j3_visual" content_type="model/stl" file="right_finger5_j3_visual.stl" />
-    <mesh name="right_finger5_j4_visual" content_type="model/stl" file="right_finger5_j4_visual.stl" />
     <mesh name="neck_yaw_visual" content_type="model/stl" file="neck_yaw_visual.stl" />
     <mesh name="neck_roll_visual" content_type="model/stl" file="neck_roll_visual.stl" />
     <mesh name="head_visual" content_type="model/stl" file="head_visual.stl" />
@@ -218,111 +178,11 @@
                         <joint name="left_wrist_roll" pos="0 0 0" axis="0 0 1" range="-0.698132 0.698132" actuatorfrcrange="-5.5 5.5" frictionloss="0.1" armature="0.0007" />
                         <geom pos="3.48e-10 0 -2.12e-10" quat="0.996192 0.00243637 0.000213154 -0.0871555" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_wrist_roll_visual" />
                         <body name="left_hand" quat="0.707105 0 0.707108 0">
-                          <inertial pos="2.5307e-08 0.0344981 -0.0039657" quat="0.913052 0.407844 0 0" mass="0.069279" diaginertia="6.7637e-05 4.38751e-05 3.20606e-05" />
+                          <inertial pos="4.0547e-08 0.0211026 -6.0448e-08" quat="1 -2.57945e-06 6.89429e-12 2.67278e-06" mass="0.043239" diaginertia="3.89311e-05 3.10741e-05 1.51793e-05" />
                           <joint name="left_wrist_pitch" pos="0 0 0" axis="0 0 1" range="-0.785398 0.785398" actuatorfrcrange="-5.5 5.5" frictionloss="0.1" armature="0.0007" />
-                          <geom pos="2.5307e-08 0.0344981 -0.0039657" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_hand_visual" />
+                          <geom pos="4.0547e-08 0.0211026 -6.0448e-08" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_hand_visual" />
                           <body name="left_hand_mount" pos="0 0.04 0" quat="0.707105 -0.707108 0 0">
                             <inertial pos="0 0 0" mass="1e-09" diaginertia="0 0 0" />
-                          </body>
-                          <body name="left_finger1_j1" pos="0 0.035 0.03" quat="0.92388 0.382683 0 0">
-                            <inertial pos="0 0.0025 0" quat="0.707107 0 0 0.707107" mass="0.000744" diaginertia="1.5128e-08 1.0478e-08 7.75e-09" />
-                            <joint name="left_finger1_j1" pos="0 0 0" axis="0 0 1" range="-1.5708 0" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.675175 -0.211096 -0.67358 0.214165" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger1_j1_visual" />
-                            <body name="left_finger1_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.01 0" quat="0.5 0.5 -0.5 0.5" mass="0.002976" diaginertia="1.34912e-07 1.24e-07 6.0512e-08" />
-                              <joint name="left_finger1_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.01 0" quat="0.953714 0.00216934 0.00112929 0.300705" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger1_j2_visual" />
-                              <body name="left_finger1_j3" pos="0 0.025 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.01 0" quat="0.707107 0.707107 0 0" mass="0.001984" diaginertia="8.2667e-08 7.6715e-08 2.7115e-08" />
-                                <joint name="left_finger1_j3" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.01 0" quat="0.675175 -0.211096 -0.67358 0.214165" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger1_j3_visual" />
-                                <body name="left_finger1_j4" pos="0 0.025 0">
-                                  <inertial pos="-0.000271318 0.00682171 0" quat="0.705239 0.705239 0.0513544 0.0513544" mass="0.001333" diaginertia="3.3234e-08 2.8576e-08 1.7558e-08" />
-                                  <joint name="left_finger1_j4" pos="0 0 0" axis="0 0 1" range="-1.5708 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="-0.000271318 0.00682171 0" quat="0.675175 -0.211096 -0.67358 0.214165" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger1_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="left_finger2_j1" pos="0 0.07 0.015">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="left_finger2_j1" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger2_j1_visual" />
-                            <body name="left_finger2_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.0125 0" quat="0.707107 0.707107 0 0" mass="0.00248" diaginertia="1.49833e-07 1.42393e-07 3.3893e-08" />
-                              <joint name="left_finger2_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.0125 0" quat="0.996192 0.00243637 0.000213154 -0.0871555" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger2_j2_visual" />
-                              <body name="left_finger2_j3" pos="0 0.03 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.01 0" quat="0.5 0.5 -0.5 0.5" mass="0.0011904" diaginertia="4.6029e-08 4.3251e-08 9.92e-09" />
-                                <joint name="left_finger2_j3" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.01 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger2_j3_visual" />
-                                <body name="left_finger2_j4" pos="0 0.025 0">
-                                  <inertial pos="-0.000432099 0.00438272 0" quat="0.370021 0.602565 -0.370021 0.602565" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="left_finger2_j4" pos="0 0 0" axis="0 0 1" range="-1.5708 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="-0.000432099 0.00438272 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger2_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="left_finger3_j1" pos="0 0.075 0">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="left_finger3_j1" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger3_j1_visual" />
-                            <body name="left_finger3_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.015 0" quat="0.707107 0.707107 0 0" mass="0.002976" diaginertia="2.48e-07 2.39072e-07 4.0672e-08" />
-                              <joint name="left_finger3_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.015 0" quat="0.996192 0.00243637 0.000213154 -0.0871555" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger3_j2_visual" />
-                              <body name="left_finger3_j3" pos="0 0.035 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.0125 0" quat="0.5 0.5 -0.5 0.5" mass="0.001488" diaginertia="8.5436e-08 8.1964e-08 1.24e-08" />
-                                <joint name="left_finger3_j3" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.0125 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger3_j3_visual" />
-                                <body name="left_finger3_j4" pos="0 0.03 0">
-                                  <inertial pos="-0.000432099 0.00438272 0" quat="0.370021 0.602565 -0.370021 0.602565" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="left_finger3_j4" pos="0 0 0" axis="0 0 1" range="-1.5708 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="-0.000432099 0.00438272 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger3_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="left_finger4_j1" pos="0 0.07 -0.015">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="left_finger4_j1" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger4_j1_visual" />
-                            <body name="left_finger4_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.015 0" quat="0.707107 0.707107 0 0" mass="0.002976" diaginertia="2.48e-07 2.39072e-07 4.0672e-08" />
-                              <joint name="left_finger4_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.015 0" quat="0.996192 0.00243637 0.000213154 -0.0871555" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger4_j2_visual" />
-                              <body name="left_finger4_j3" pos="0 0.035 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.01 0" quat="0.5 0.5 -0.5 0.5" mass="0.0011904" diaginertia="4.6029e-08 4.3251e-08 9.92e-09" />
-                                <joint name="left_finger4_j3" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.01 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger4_j3_visual" />
-                                <body name="left_finger4_j4" pos="0 0.025 0">
-                                  <inertial pos="-0.000432099 0.00438272 0" quat="0.370021 0.602565 -0.370021 0.602565" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="left_finger4_j4" pos="0 0 0" axis="0 0 1" range="-1.5708 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="-0.000432099 0.00438272 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger4_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="left_finger5_j1" pos="0 0.065 -0.03">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="left_finger5_j1" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger5_j1_visual" />
-                            <body name="left_finger5_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.01 0" quat="0.707107 0.707107 0 0" mass="0.001984" diaginertia="8.2667e-08 7.6715e-08 2.7115e-08" />
-                              <joint name="left_finger5_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.01 0" quat="0.996192 0.00243637 0.000213154 -0.0871555" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger5_j2_visual" />
-                              <body name="left_finger5_j3" pos="0 0.025 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.0075 0" quat="0.5 0.5 -0.5 0.5" mass="0.0008928" diaginertia="2.1502e-08 1.9418e-08 7.44e-09" />
-                                <joint name="left_finger5_j3" pos="0 0 0" axis="0 0 1" range="-1.91986 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.0075 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger5_j3_visual" />
-                                <body name="left_finger5_j4" pos="0 0.02 0">
-                                  <inertial pos="-0.000432099 0.00438272 0" quat="0.370021 0.602565 -0.370021 0.602565" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="left_finger5_j4" pos="0 0 0" axis="0 0 1" range="-1.5708 0.0872665" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="-0.000432099 0.00438272 0" quat="0.704565 0.0633552 -0.704263 -0.0599036" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="left_finger5_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
                           </body>
                         </body>
                       </body>
@@ -358,111 +218,11 @@
                         <joint name="right_wrist_roll" pos="0 0 0" axis="0 0 1" range="-0.698132 0.698132" actuatorfrcrange="-5.5 5.5" frictionloss="0.1" armature="0.0007" />
                         <geom pos="4.084e-09 -2e-12 -2.02e-10" quat="0.00243418 0.996192 -0.0871555 0.000213345" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_wrist_roll_visual" />
                         <body name="right_hand" quat="0.707105 0 0.707108 0">
-                          <inertial pos="2.5375e-08 0.0344981 -0.0039657" quat="0.913052 0.407844 0 0" mass="0.069279" diaginertia="6.76369e-05 4.38751e-05 3.20606e-05" />
+                          <inertial pos="4.0657e-08 0.0211026 -6.0213e-08" quat="1 -2.57945e-06 6.73012e-12 2.60913e-06" mass="0.043239" diaginertia="3.89311e-05 3.10741e-05 1.51793e-05" />
                           <joint name="right_wrist_pitch" pos="0 0 0" axis="0 0 1" range="-0.785398 0.785398" actuatorfrcrange="-5.5 5.5" frictionloss="0.1" armature="0.0007" />
-                          <geom pos="2.5375e-08 0.0344981 -0.0039657" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_hand_visual" />
+                          <geom pos="4.0657e-08 0.0211026 -6.0213e-08" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_hand_visual" />
                           <body name="right_hand_mount" pos="0 0.04 0" quat="9.38184e-07 9.38187e-07 0.707108 0.707105">
                             <inertial pos="0 0 0" mass="1e-09" diaginertia="0 0 0" />
-                          </body>
-                          <body name="right_finger1_j1" pos="0 0.035 0.03" quat="0.92388 0.382683 0 0">
-                            <inertial pos="0 0.0025 0" quat="0.707107 0 0 0.707107" mass="0.000744" diaginertia="1.5128e-08 1.0478e-08 7.75e-09" />
-                            <joint name="right_finger1_j1" pos="0 0 0" axis="0 0 1" range="0 1.5708" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.214162 0.673579 0.211099 0.675176" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger1_j1_visual" />
-                            <body name="right_finger1_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.01 0" quat="0.5 0.5 -0.5 0.5" mass="0.002976" diaginertia="1.34912e-07 1.24e-07 6.0512e-08" />
-                              <joint name="right_finger1_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.01 0" quat="0.00216725 0.953714 0.300705 0.00112863" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger1_j2_visual" />
-                              <body name="right_finger1_j3" pos="0 0.025 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.01 0" quat="0.707107 0.707107 0 0" mass="0.001984" diaginertia="8.2667e-08 7.6715e-08 2.7115e-08" />
-                                <joint name="right_finger1_j3" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.01 0" quat="0.214162 0.673579 0.211099 0.675176" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger1_j3_visual" />
-                                <body name="right_finger1_j4" pos="0 0.025 0">
-                                  <inertial pos="0.000271318 0.00682171 0" quat="0.705239 0.705239 -0.0513544 -0.0513544" mass="0.001333" diaginertia="3.3234e-08 2.8576e-08 1.7558e-08" />
-                                  <joint name="right_finger1_j4" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.5708" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="0.000271318 0.00682171 0" quat="0.214162 0.673579 0.211099 0.675176" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger1_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="right_finger2_j1" pos="0 0.07 0.015">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="right_finger2_j1" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger2_j1_visual" />
-                            <body name="right_finger2_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.0125 0" quat="0.707107 0.707107 0 0" mass="0.00248" diaginertia="1.49833e-07 1.42393e-07 3.3893e-08" />
-                              <joint name="right_finger2_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.0125 0" quat="0.00243418 0.996192 -0.0871555 0.000213345" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger2_j2_visual" />
-                              <body name="right_finger2_j3" pos="0 0.03 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.01 0" quat="0.5 0.5 -0.5 0.5" mass="0.0011904" diaginertia="4.6029e-08 4.3251e-08 9.92e-09" />
-                                <joint name="right_finger2_j3" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.01 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger2_j3_visual" />
-                                <body name="right_finger2_j4" pos="0 0.025 0">
-                                  <inertial pos="0.000432099 0.00438272 0" quat="0.602565 0.370021 -0.602565 0.370021" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="right_finger2_j4" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.5708" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="0.000432099 0.00438272 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger2_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="right_finger3_j1" pos="0 0.075 0">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="right_finger3_j1" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger3_j1_visual" />
-                            <body name="right_finger3_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.015 0" quat="0.707107 0.707107 0 0" mass="0.002976" diaginertia="2.48e-07 2.39072e-07 4.0672e-08" />
-                              <joint name="right_finger3_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.015 0" quat="0.00243418 0.996192 -0.0871555 0.000213345" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger3_j2_visual" />
-                              <body name="right_finger3_j3" pos="0 0.035 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.0125 0" quat="0.5 0.5 -0.5 0.5" mass="0.001488" diaginertia="8.5436e-08 8.1964e-08 1.24e-08" />
-                                <joint name="right_finger3_j3" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.0125 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger3_j3_visual" />
-                                <body name="right_finger3_j4" pos="0 0.03 0">
-                                  <inertial pos="0.000432099 0.00438272 0" quat="0.602565 0.370021 -0.602565 0.370021" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="right_finger3_j4" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.5708" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="0.000432099 0.00438272 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger3_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="right_finger4_j1" pos="0 0.07 -0.015">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="right_finger4_j1" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger4_j1_visual" />
-                            <body name="right_finger4_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.015 0" quat="0.707107 0.707107 0 0" mass="0.002976" diaginertia="2.48e-07 2.39072e-07 4.0672e-08" />
-                              <joint name="right_finger4_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.015 0" quat="0.00243418 0.996192 -0.0871555 0.000213345" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger4_j2_visual" />
-                              <body name="right_finger4_j3" pos="0 0.035 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.01 0" quat="0.5 0.5 -0.5 0.5" mass="0.0011904" diaginertia="4.6029e-08 4.3251e-08 9.92e-09" />
-                                <joint name="right_finger4_j3" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.01 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger4_j3_visual" />
-                                <body name="right_finger4_j4" pos="0 0.025 0">
-                                  <inertial pos="0.000432099 0.00438272 0" quat="0.602565 0.370021 -0.602565 0.370021" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="right_finger4_j4" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.5708" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="0.000432099 0.00438272 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger4_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
-                          </body>
-                          <body name="right_finger5_j1" pos="0 0.065 -0.03">
-                            <inertial pos="0 0.0025 0" quat="0.5 0.5 0.5 0.5" mass="0.000496" diaginertia="6.779e-09 5.167e-09 3.679e-09" />
-                            <joint name="right_finger5_j1" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                            <geom pos="0 0.0025 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger5_j1_visual" />
-                            <body name="right_finger5_j2" pos="0 0.01 0" quat="0.707105 0 -0.707108 0">
-                              <inertial pos="0 0.01 0" quat="0.707107 0.707107 0 0" mass="0.001984" diaginertia="8.2667e-08 7.6715e-08 2.7115e-08" />
-                              <joint name="right_finger5_j2" pos="0 0 0" axis="0 0 1" range="-0.349066 0.349066" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                              <geom pos="0 0.01 0" quat="0.00243418 0.996192 -0.0871555 0.000213345" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger5_j2_visual" />
-                              <body name="right_finger5_j3" pos="0 0.025 0" quat="0.707105 0 0.707108 0">
-                                <inertial pos="0 0.0075 0" quat="0.5 0.5 -0.5 0.5" mass="0.0008928" diaginertia="2.1502e-08 1.9418e-08 7.44e-09" />
-                                <joint name="right_finger5_j3" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.91986" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                <geom pos="0 0.0075 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger5_j3_visual" />
-                                <body name="right_finger5_j4" pos="0 0.02 0">
-                                  <inertial pos="0.000432099 0.00438272 0" quat="0.602565 0.370021 -0.602565 0.370021" mass="0.0004185" diaginertia="5.043e-09 4.21225e-09 2.57375e-09" />
-                                  <joint name="right_finger5_j4" pos="0 0 0" axis="0 0 1" range="-0.0872665 1.5708" actuatorfrcrange="-10 10" frictionloss="0.1" armature="0.002" />
-                                  <geom pos="0.000432099 0.00438272 0" quat="0.0599045 -0.704263 0.0633543 -0.704564" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.933333 0.933333 0.933333 1" mesh="right_finger5_j4_visual" />
-                                </body>
-                              </body>
-                            </body>
                           </body>
                         </body>
                       </body>
@@ -522,26 +282,6 @@
     <position name="left_wrist_yaw" joint="left_wrist_yaw" forcerange="-5.5 5.5" />
     <position name="left_wrist_roll" joint="left_wrist_roll" forcerange="-5.5 5.5" />
     <position name="left_wrist_pitch" joint="left_wrist_pitch" forcerange="-5.5 5.5" />
-    <position name="left_finger1_j1" joint="left_finger1_j1" forcerange="-10 10" />
-    <position name="left_finger1_j2" joint="left_finger1_j2" forcerange="-10 10" />
-    <position name="left_finger1_j3" joint="left_finger1_j3" forcerange="-10 10" />
-    <position name="left_finger1_j4" joint="left_finger1_j4" forcerange="-10 10" />
-    <position name="left_finger2_j1" joint="left_finger2_j1" forcerange="-10 10" />
-    <position name="left_finger2_j2" joint="left_finger2_j2" forcerange="-10 10" />
-    <position name="left_finger2_j3" joint="left_finger2_j3" forcerange="-10 10" />
-    <position name="left_finger2_j4" joint="left_finger2_j4" forcerange="-10 10" />
-    <position name="left_finger3_j1" joint="left_finger3_j1" forcerange="-10 10" />
-    <position name="left_finger3_j2" joint="left_finger3_j2" forcerange="-10 10" />
-    <position name="left_finger3_j3" joint="left_finger3_j3" forcerange="-10 10" />
-    <position name="left_finger3_j4" joint="left_finger3_j4" forcerange="-10 10" />
-    <position name="left_finger4_j1" joint="left_finger4_j1" forcerange="-10 10" />
-    <position name="left_finger4_j2" joint="left_finger4_j2" forcerange="-10 10" />
-    <position name="left_finger4_j3" joint="left_finger4_j3" forcerange="-10 10" />
-    <position name="left_finger4_j4" joint="left_finger4_j4" forcerange="-10 10" />
-    <position name="left_finger5_j1" joint="left_finger5_j1" forcerange="-10 10" />
-    <position name="left_finger5_j2" joint="left_finger5_j2" forcerange="-10 10" />
-    <position name="left_finger5_j3" joint="left_finger5_j3" forcerange="-10 10" />
-    <position name="left_finger5_j4" joint="left_finger5_j4" forcerange="-10 10" />
     <position name="right_shoulder_pitch" joint="right_shoulder_pitch" forcerange="-17.0 17.0" />
     <position name="right_shoulder_roll" joint="right_shoulder_roll" forcerange="-14.0 14.0" />
     <position name="right_shoulder_yaw" joint="right_shoulder_yaw" forcerange="-14.0 14.0" />
@@ -549,26 +289,6 @@
     <position name="right_wrist_yaw" joint="right_wrist_yaw" forcerange="-5.5 5.5" />
     <position name="right_wrist_roll" joint="right_wrist_roll" forcerange="-5.5 5.5" />
     <position name="right_wrist_pitch" joint="right_wrist_pitch" forcerange="-5.5 5.5" />
-    <position name="right_finger1_j1" joint="right_finger1_j1" forcerange="-10 10" />
-    <position name="right_finger1_j2" joint="right_finger1_j2" forcerange="-10 10" />
-    <position name="right_finger1_j3" joint="right_finger1_j3" forcerange="-10 10" />
-    <position name="right_finger1_j4" joint="right_finger1_j4" forcerange="-10 10" />
-    <position name="right_finger2_j1" joint="right_finger2_j1" forcerange="-10 10" />
-    <position name="right_finger2_j2" joint="right_finger2_j2" forcerange="-10 10" />
-    <position name="right_finger2_j3" joint="right_finger2_j3" forcerange="-10 10" />
-    <position name="right_finger2_j4" joint="right_finger2_j4" forcerange="-10 10" />
-    <position name="right_finger3_j1" joint="right_finger3_j1" forcerange="-10 10" />
-    <position name="right_finger3_j2" joint="right_finger3_j2" forcerange="-10 10" />
-    <position name="right_finger3_j3" joint="right_finger3_j3" forcerange="-10 10" />
-    <position name="right_finger3_j4" joint="right_finger3_j4" forcerange="-10 10" />
-    <position name="right_finger4_j1" joint="right_finger4_j1" forcerange="-10 10" />
-    <position name="right_finger4_j2" joint="right_finger4_j2" forcerange="-10 10" />
-    <position name="right_finger4_j3" joint="right_finger4_j3" forcerange="-10 10" />
-    <position name="right_finger4_j4" joint="right_finger4_j4" forcerange="-10 10" />
-    <position name="right_finger5_j1" joint="right_finger5_j1" forcerange="-10 10" />
-    <position name="right_finger5_j2" joint="right_finger5_j2" forcerange="-10 10" />
-    <position name="right_finger5_j3" joint="right_finger5_j3" forcerange="-10 10" />
-    <position name="right_finger5_j4" joint="right_finger5_j4" forcerange="-10 10" />
     <position name="neck_yaw" joint="neck_yaw" forcerange="-4.8 4.8" />
     <position name="neck_roll" joint="neck_roll" forcerange="-4.8 4.8" />
     <position name="neck_pitch" joint="neck_pitch" forcerange="-4.8 4.8" />

@@ -54,11 +54,6 @@
         "effort_limit": 5.5,
         "velocity_limit": 50.27
     },
-    "(left|right)_finger(1|2|3|4|5)_j(1|2|3|4)": {
-        "friction_loss": 0.1,
-        "armature": 0.002,
-        "effort_limit": 10
-    },
     "neck_(roll|pitch|yaw)": {
         "friction_loss": 0.15,
         "armature": 0.06,
