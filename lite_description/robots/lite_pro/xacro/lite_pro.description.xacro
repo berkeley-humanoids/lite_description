@@ -739,24 +739,6 @@
         <inertia ixx="5.7678e-05" ixy="5.8e-11" ixz="2e-12" iyy="3.73219e-05" iyz="4.15712e-06" izz="2.86549e-05" />
       </inertial>
       <!-- Part left_hand_parts -->
-      <collision>
-        <origin xyz="-0.00208 0.0683 -0.01728" rpy="1.51512 -0.000505031 -0.00906164" />
-        <geometry>
-          <cylinder length="0.12782" radius="0.01758" />
-        </geometry>
-      </collision>
-      <collision>
-        <origin xyz="-0.00135 0.06938 0.0112" rpy="1.51512 -0.000505031 -0.00906164" />
-        <geometry>
-          <cylinder length="0.12882" radius="0.01758" />
-        </geometry>
-      </collision>
-      <collision>
-        <origin xyz="-8.99985e-05 0.0615 0.05651" rpy="2.35688 -0.00419897 0.00419315" />
-        <geometry>
-          <cylinder length="0.06496" radius="0.005" />
-        </geometry>
-      </collision>
       <visual>
         <origin xyz="2.5867e-08 0.0307394 -0.00396571" rpy="1.22173 -1.40659 -1.22173" />
         <geometry>
@@ -1513,24 +1495,6 @@
         <inertia ixx="5.7678e-05" ixy="5.8e-11" ixz="-1e-12" iyy="3.73219e-05" iyz="4.15712e-06" izz="2.86549e-05" />
       </inertial>
       <!-- Part right_hand_parts -->
-      <collision>
-        <origin xyz="0.00208 0.0683 -0.01728" rpy="-1.51512 -0.000505031 -3.13253" />
-        <geometry>
-          <cylinder length="0.12782" radius="0.01758" />
-        </geometry>
-      </collision>
-      <collision>
-        <origin xyz="0.00135 0.06938 0.0112" rpy="-1.51512 -0.000505031 -3.13253" />
-        <geometry>
-          <cylinder length="0.12882" radius="0.01758" />
-        </geometry>
-      </collision>
-      <collision>
-        <origin xyz="9.00018e-05 0.0615 0.05651" rpy="-2.35688 -0.00419897 3.1374" />
-        <geometry>
-          <cylinder length="0.06496" radius="0.005" />
-        </geometry>
-      </collision>
       <visual>
         <origin xyz="2.6035e-08 0.0307394 -0.00396571" rpy="-1.22173 -1.40659 -1.91986" />
         <geometry>
