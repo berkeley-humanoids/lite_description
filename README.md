@@ -108,7 +108,7 @@ To attach a hand to `lite` or `lite_pro`, add the `hand` arg, for example `hand:
 
 ## Conventions
 
-- Frames: x forward, y left, z up ([REP 103](https://www.ros.org/reps/rep-0103.html)). Units are SI, and angles are in radians.
+- Frames: x forward, y left, z up ([REP 103](https://www.ros.org/reps/rep-0103.html)). Units are SI, and angles are in radians. In `lite` and `lite_pro`, each link frame is parallel to the root frame in the A pose. Joint zero is the T pose of the CAD. See [Frames](docs/frames.md).
 - Joint names: `[<side>_]<part>_<axis>`, for example `left_knee_pitch` and `waist_yaw`. A hand keeps the joint names of its vendor, for example `right_index_proximal_joint`.
 - `base_link`: only the xacro adds it, for ROS and KDL.
 - MJCF geom groups: the visual meshes are in group 1 and the colliders are in group 3. The MuJoCo viewer hides group 3 by default.
@@ -123,6 +123,7 @@ To attach a hand to `lite` or `lite_pro`, add the `hand` arg, for example `hand:
 
 ## Documentation
 
+- [Frames](docs/frames.md): the link frames, the A pose and the mate connector rules for the CAD.
 - [Hands](docs/hands.md): the mount frames, the attachment and how to add a hand.
 - [Colliders](docs/colliders.md): the collider design, collider selection and the optional sole hull.
 - [ros2_control](docs/ros2_control.md): the hardware backends and the xacro args.
