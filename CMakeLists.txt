@@ -4,12 +4,39 @@ project(lite_description)
 find_package(ament_cmake REQUIRED)
 
 # Each variant installs to share/lite_description/robots/<variant>/, so package:// URLs
-# and $(find ...) do not depend on the source layout. The cad/ inputs stay out.
+# and $(find ...) do not depend on the source layout. The cad/ inputs stay out, and so do the
+# hand inputs: the build installs the generated hand files instead.
 install(
   DIRECTORY lite_description/robots
   DESTINATION share/${PROJECT_NAME}
   PATTERN cad EXCLUDE
+  PATTERN hands EXCLUDE
 )
+
+# A stock hand downloads its vendor files, so the build needs network access.
+option(LITE_DESCRIPTION_HANDS "Fetch the hands and install their URDF, xacro and meshes" ON)
+if(LITE_DESCRIPTION_HANDS)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  file(GLOB generator_sources CONFIGURE_DEPENDS
+    lite_description/__init__.py lite_description/compose.py lite_description/workflow/*.py)
+  file(GLOB hand_configs CONFIGURE_DEPENDS lite_description/robots/hands/*/config.json)
+  foreach(hand_config ${hand_configs})
+    get_filename_component(hand_inputs_dir ${hand_config} DIRECTORY)
+    get_filename_component(hand ${hand_inputs_dir} NAME)
+    file(GLOB_RECURSE hand_inputs CONFIGURE_DEPENDS ${hand_inputs_dir}/*)
+    set(hand_dir ${CMAKE_CURRENT_BINARY_DIR}/hands/${hand})
+    add_custom_command(
+      OUTPUT ${hand_dir}/xacro/${hand}.xacro
+      COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}
+        ${Python3_EXECUTABLE} -m lite_description.workflow.hand ${hand} ${hand_dir}
+      DEPENDS ${hand_inputs} ${generator_sources}
+      COMMENT "Fetching the ${hand} hand and generating its files"
+      VERBATIM
+    )
+    add_custom_target(${hand}_hand ALL DEPENDS ${hand_dir}/xacro/${hand}.xacro)
+    install(DIRECTORY ${hand_dir} DESTINATION share/${PROJECT_NAME}/robots/hands)
+  endforeach()
+endif()
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

@@ -8,6 +8,8 @@ The three files in ``xacro/`` split as in ros2_control_demos:
   macro for each joint group, the block macros of the backends, and a top macro that
   selects a backend.
 * ``<robot>.urdf.xacro``: the assembly, which declares the args and calls the two macros.
+  A variant with a mount frame at each wrist also has the ``hand`` arg, which attaches
+  ``robots/hands/<hand>/xacro/<hand>.xacro``.
 
 A variant without ``ros2_control.json`` gets no hardware file. The backend switches follow
 the Universal Robots description: one boolean for each backend that is not the real
@@ -17,11 +19,12 @@ hardware, and the real hardware when both are false. The switches select the
 Each ``${...}`` below is a xacro expression, written ``${{...}}`` in an f-string.
 """
 
+import argparse
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from . import robot_model
+from lite_description import compose, robot_model
 
 PACKAGE = "lite_description"
 XACRO_NS = "http://www.ros.org/wiki/xacro"
@@ -108,6 +111,30 @@ def build_description_xacro(root: ET.Element, robot: str) -> str:
     macro.extend([ET.Element("link", {"name": "base_link"}), joint, *root])
     ET.indent(robot_element, space="  ")
     return f'<?xml version="1.0"?>\n{_banner(robot)}\n{ET.tostring(robot_element, encoding="unicode")}\n'
+
+
+def build_hand_xacro(roots: dict[str, ET.Element], hand: str, banner: str) -> str:
+    """Return the xacro of a hand: the macro ``<hand>_<side>`` for each side.
+
+    The root link of each side is the mount frame of the robot, so each macro leaves that link
+    out. The first joint of the macro attaches the hand to the mount frame of the robot.
+    ``banner`` is the text of the comment at the top of the file.
+    """
+    ET.register_namespace("xacro", XACRO_NS)
+    robot_element = ET.Element("robot")
+    for side, root in roots.items():
+        robot_model.rewrite_mesh_filenames(root, lambda name: f"${{mesh_root}}/{name}")
+        macro = ET.SubElement(
+            robot_element,
+            f"{{{XACRO_NS}}}macro",
+            {"name": f"{hand}_{side}", "params": f"mesh_root:=package://{PACKAGE}/robots/hands/{hand}/meshes/visual"},
+        )
+        mount = compose.mount_link(side)
+        # A comment has a function as its tag.
+        elements = [element for element in root if isinstance(element.tag, str)]
+        macro.extend(element for element in elements if (element.tag, element.get("name")) != ("link", mount))
+    ET.indent(robot_element, space="  ")
+    return f'<?xml version="1.0"?>\n<!--{banner}-->\n{ET.tostring(robot_element, encoding="unicode")}\n'
 
 
 # ---------------------------------------------------------------------------
@@ -296,35 +323,45 @@ def build_ros2_control_xacro(robot: str, ros2_control: dict, limits: dict) -> st
 # ---------------------------------------------------------------------------
 
 
-def build_assembly_xacro(robot: str, ros2_control: dict | None) -> str:
-    """Return the assembly xacro. Without a ros2_control spec it emits the model alone."""
+# The hand arg: "none", or the name of a directory under robots/hands/.
+HAND_ARG = "hand"
+
+
+def build_assembly_xacro(robot: str, ros2_control: dict | None, takes_hand: bool) -> str:
+    """Return the assembly xacro. Without a ros2_control spec it emits the model alone.
+
+    With ``takes_hand``, the ``hand`` arg selects the hand that the assembly attaches to the
+    mount frames. The default, ``none``, attaches no hand.
+    """
+    args = dict(ros2_control["args"]) if ros2_control else {}
+    if takes_hand:
+        args[HAND_ARG] = "none"
+    declarations = "".join(f'  <xacro:arg name="{k}" default="{v}"/>\n' for k, v in args.items())
     includes = f'  <xacro:include filename="$(find {PACKAGE})/robots/{robot}/xacro/{robot}.description.xacro"/>'
-    if ros2_control is None:
-        return f"""<?xml version="1.0"?>
-{_banner(robot)}
-<robot xmlns:xacro="{XACRO_NS}" name="{robot}">
-
-{includes}
-
-  <xacro:{robot}_description/>
-</robot>
-"""
-
-    args = ros2_control["args"]
-    declarations = "\n".join(f'  <xacro:arg name="{k}" default="{v}"/>' for k, v in args.items())
-    forwarded = "\n".join(f'    {arg}="$(arg {arg})"' for arg in args)
+    if ros2_control:
+        includes += f'\n  <xacro:include filename="$(find {PACKAGE})/robots/{robot}/xacro/{robot}.ros2_control.xacro"/>'
+    calls = f"  <xacro:{robot}_description/>"
+    if takes_hand:
+        selected = f"${{{HAND_ARG} != 'none'}}"
+        hand_xacro = f"$(find {PACKAGE})/robots/hands/${{{HAND_ARG}}}/xacro/${{{HAND_ARG}}}.xacro"
+        includes = (
+            f'  <xacro:property name="{HAND_ARG}" value="$(arg {HAND_ARG})"/>\n{includes}\n'
+            f'  <xacro:if value="{selected}">\n'
+            f'    <xacro:include filename="{hand_xacro}"/>\n'
+            f'  </xacro:if>'
+        )
+        hand_calls = "\n".join(f'    <xacro:call macro="${{{HAND_ARG}}}_{side}"/>' for side in compose.SIDES)
+        calls += f'\n  <xacro:if value="{selected}">\n{hand_calls}\n  </xacro:if>'
+    if ros2_control:
+        forwarded = "\n".join(f'    {arg}="$(arg {arg})"' for arg in ros2_control["args"])
+        calls += f"\n\n  <xacro:{robot}_ros2_control\n{forwarded}/>"
     return f"""<?xml version="1.0"?>
 {_banner(robot)}
 <robot xmlns:xacro="{XACRO_NS}" name="{robot}">
 {declarations}
-
 {includes}
-  <xacro:include filename="$(find {PACKAGE})/robots/{robot}/xacro/{robot}.ros2_control.xacro"/>
 
-  <xacro:{robot}_description/>
-
-  <xacro:{robot}_ros2_control
-{forwarded}/>
+{calls}
 </robot>
 """
 
@@ -340,9 +377,11 @@ def build(robot_dir: Path) -> dict[str, str]:
     root = robot_model.parse(robot_dir / "urdf" / f"{robot}.urdf").getroot()
     ros2_control_path = robot_dir / "cad" / "ros2_control.json"
     ros2_control = json.loads(ros2_control_path.read_text()) if ros2_control_path.exists() else None
+    links = {link.get("name") for link in root.findall("link")}
+    takes_hand = all(compose.mount_link(side) in links for side in compose.SIDES)
     files = {
         f"{robot}.description.xacro": build_description_xacro(root, robot),
-        f"{robot}.urdf.xacro": build_assembly_xacro(robot, ros2_control),
+        f"{robot}.urdf.xacro": build_assembly_xacro(robot, ros2_control, takes_hand),
     }
     if ros2_control is not None:
         files[f"{robot}.ros2_control.xacro"] = build_ros2_control_xacro(
@@ -359,3 +398,15 @@ def generate(robot_dir: Path) -> list[Path]:
         (xacro_dir / name).write_text(text)
         written.append(xacro_dir / name)
     return written
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Generate the ROS 2 xacro of a robot from its URDF hub.")
+    parser.add_argument("robot", help="Variant name, under lite_description/robots/.")
+    args = parser.parse_args(argv)
+    for path in generate(robot_model.resolve_robot_dir(args.robot)):
+        print(f"Wrote {path}")
+
+
+if __name__ == "__main__":
+    main()

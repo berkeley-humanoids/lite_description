@@ -18,7 +18,9 @@ Usage:
 
 import argparse
 
-from . import finalize_urdf, onshape_to_urdf, robot_model, urdf_to_mjcf, urdf_to_xacro
+from lite_description import robot_model
+
+from . import finalize_urdf, onshape_to_urdf, urdf_to_mjcf, urdf_to_xacro
 
 STAGES = {
     "onshape": onshape_to_urdf.generate,

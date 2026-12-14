@@ -12,6 +12,10 @@
     `lite_description.workflow` Python package makes every artifact from Onshape CAD, so
     do not hand-edit them.
 
+    The `hand` xacro arg of `lite` and `lite_pro` attaches a hand at the wrists. The build
+    downloads the vendor files of each stock hand. Build with -DLITE_DESCRIPTION_HANDS=OFF
+    to build without hands.
+
     The ros2_control hardware plugins (mock_components, mujoco_ros2_control,
     humanoid_devices_robstride) are referenced by pluginlib string only. They are not
     build or exec dependencies of this package.
@@ -23,6 +27,8 @@
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <!-- The build generates the stock hands with the lite_description.workflow.hand module. -->
+  <buildtool_depend>python3</buildtool_depend>
 
   <!-- xacro is the one runtime need: consumers expand our *.urdf.xacro. -->
   <exec_depend>xacro</exec_depend>

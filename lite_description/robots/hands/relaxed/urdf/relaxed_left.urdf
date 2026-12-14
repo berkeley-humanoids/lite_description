@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="relaxed_left">
+  <link name="left_relaxed_hand">
+    <inertial>
+      <origin xyz="0.00559502 -0.00468849 0.0443621" rpy="0 0 0" />
+      <mass value="0.052" />
+      <inertia ixx="5.1563e-05" ixy="4.5122e-06" ixz="-2.0254e-06" iyy="4.0285e-05" iyz="-2.4401e-06" izz="2.1262e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.57079633 0" />
+      <geometry>
+        <mesh filename="package://relaxed/meshes/left_hand_relaxed.stl" />
+      </geometry>
+      <material name="left_relaxed_hand_material">
+        <color rgba="0.933333 0.933333 0.933333 1" />
+      </material>
+    </visual>
+  </link>
+</robot>

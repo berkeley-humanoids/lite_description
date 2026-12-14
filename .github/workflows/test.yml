@@ -22,6 +22,12 @@ jobs:
       - name: Install dependencies
         run: uv sync --group test
 
+      - name: Cache the hand downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/lite_description/vendor
+          key: hands-pytest-${{ hashFiles('lite_description/robots/hands/*/config.json') }}
+
       - name: Run pytest
         run: uv run pytest -v
 
@@ -43,6 +49,12 @@ jobs:
             ros-jazzy-ament-cmake \
             ros-jazzy-ament-lint-auto \
             ros-jazzy-ament-lint-common
+
+      - name: Cache the hand downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/lite_description/vendor
+          key: hands-ros-${{ hashFiles('lite_description/robots/hands/*/config.json') }}
 
       - name: colcon build lite_description
         shell: bash

@@ -25,14 +25,26 @@ Each image shows the visual meshes (left) and the colliders (right).
 
 | Variant | Body | DoF | Root | `ros2_control` |
 |---|---|---|---|---|
-| `lite` | Full body: legs, 1-DoF waist, arms, neck, 5-finger hands | 72 | `pelvis`, fixed | Model only |
-| `lite_pro` | Full body: legs, 3-DoF waist, arms, neck, 5-finger hands | 74 | `pelvis`, fixed | Model only |
+| `lite` | Full body: legs, 1-DoF waist, arms, neck | 32 | `pelvis`, fixed | Model only |
+| `lite_pro` | Full body: legs, 3-DoF waist, arms, neck | 34 | `pelvis`, fixed | Model only |
 | `lite_biped` | V2 legs: 3-DoF hip, knee, 3-DoF ankle, and the battery chest | 14 | `pelvis`, free | RobStride, 2 CAN buses, base IMU |
 | `lite_biped_alpha` | `lite_biped` with a flat debug foot | 14 | `pelvis`, free | RobStride, 2 CAN buses, base IMU |
 | `lite_dummy` | V1 upper body: arms, neck | 17 | `chest`, fixed | RobStride, 2 CAN buses |
 | `lite_bimanual` | V2 arms, no neck | 14 | `chest`, fixed | RobStride, 2 CAN buses |
 
 In the MJCF, a "free" root body has a free joint, and a "fixed" root body is fixed to the world.
+
+## Hands
+
+`lite` and `lite_pro` have a mount frame at each wrist. You attach a hand when you load the variant. See [Hands](docs/hands.md).
+
+| Hand | Joints per side | Actuated per side | Mass per side |
+|---|---|---|---|
+| `pointing` (rigid, index finger out) | 0 | 0 | 0.052 kg |
+| `relaxed` (rigid, relaxed pose) | 0 | 0 | 0.052 kg |
+| `revo2` (BrainCo Revo 2) | 11 | 6 | 0.39 kg |
+
+<img src="docs/images/relaxed.png" height="180" alt="The right relaxed hand: the visual mesh on the left, and the capsule colliders on the right."> <img src="docs/images/pointing.png" height="180" alt="The right pointing hand: the visual mesh on the left, and the capsule colliders on the right."> <img src="docs/images/revo2.png" height="180" alt="The right Revo 2 hand: the visual meshes on the left, and the capsule colliders on the right.">
 
 ## Use
 
@@ -48,6 +60,16 @@ from lite_description import get_mjcf_path, get_urdf_path
 
 model = mujoco.MjModel.from_xml_path(str(get_mjcf_path("lite_biped")))  # MuJoCo, mjlab
 urdf_path = get_urdf_path("lite")                                      # Isaac Lab
+```
+
+To attach a hand, give its name. The first use of a stock hand needs network access:
+
+```python
+from lite_description import get_mjcf_path, get_spec, get_urdf_path
+
+mjcf_path = get_mjcf_path("lite", hand="revo2")
+urdf_path = get_urdf_path("lite", hand="revo2")
+spec = get_spec("lite", hand="revo2")  # mujoco.MjSpec, for an mjlab spec_fn
 ```
 
 The package has no dependencies, so the example also needs `mujoco`. `VARIANTS` lists the variant names, and a name that is not in `VARIANTS` raises `ValueError`. Each URDF and MJCF finds its meshes by a relative path, so load each file where it is. The `uv.lock` of your project pins the commit, so the assets change only when you upgrade `lite-description`. `lite_description.actuators` has the actuator spec tables and the BeyondMimic formulas for the PD gains.
@@ -82,10 +104,12 @@ xacro $(ros2 pkg prefix --share lite_description)/robots/lite_biped/xacro/lite_b
 
 The mesh paths use `package://lite_description/robots/<variant>/meshes/visual/`. For the hardware backends, see [ros2_control](docs/ros2_control.md).
 
+To attach a hand to `lite` or `lite_pro`, add the `hand` arg, for example `hand:=revo2`. The build downloads each stock hand. To build without hands, pass `--cmake-args -DLITE_DESCRIPTION_HANDS=OFF`.
+
 ## Conventions
 
 - Frames: x forward, y left, z up ([REP 103](https://www.ros.org/reps/rep-0103.html)). Units are SI, and angles are in radians.
-- Joint names: `[<side>_]<part>_<axis>`, for example `left_knee_pitch` and `waist_yaw`. Finger joints are `<side>_finger<n>_j<k>`.
+- Joint names: `[<side>_]<part>_<axis>`, for example `left_knee_pitch` and `waist_yaw`. A hand keeps the joint names of its vendor, for example `right_index_proximal_joint`.
 - `base_link`: only the xacro adds it, for ROS and KDL.
 - MJCF geom groups: the visual meshes are in group 1 and the colliders are in group 3. The MuJoCo viewer hides group 3 by default.
 - MJCF actuators: each actuated joint has one `<position>` actuator, with the effort limit as its `forcerange`. The actuators keep the MuJoCo default gains, `kp` 1 and `kv` 0. Thus set `kp` and `kv` on the actuators before you simulate.
@@ -99,10 +123,11 @@ The mesh paths use `package://lite_description/robots/<variant>/meshes/visual/`.
 
 ## Documentation
 
+- [Hands](docs/hands.md): the mount frames, the attachment and how to add a hand.
 - [Colliders](docs/colliders.md): the collider design, collider selection and the optional sole hull.
 - [ros2_control](docs/ros2_control.md): the hardware backends and the xacro args.
 - [Generation](docs/generation.md): the generator, collider editing, the README images and the tests.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The repository holds no Revo 2 meshes. Their download includes the vendor license, the Apache License 2.0.

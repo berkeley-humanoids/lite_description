@@ -1,5 +1,4 @@
 {
-    "_comment_velocity_limit": "velocity_limit is the no-load output speed of the motor that drives the joint, from the tables in lite_description/actuators/. A joint without one keeps the velocity limit of the Onshape export.",
     "(left|right)_shoulder_pitch": {
         "friction_loss": 0.1,
         "armature": 0.0042,
@@ -53,11 +52,6 @@
         "armature": 0.0007,
         "effort_limit": 5.5,
         "velocity_limit": 50.27
-    },
-    "(left|right)_finger(1|2|3|4|5)_j(1|2|3|4)": {
-        "friction_loss": 0.1,
-        "armature": 0.002,
-        "effort_limit": 10
     },
     "neck_(roll|pitch|yaw)": {
         "friction_loss": 0.15,

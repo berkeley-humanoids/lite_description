@@ -1,0 +1,32 @@
+{
+    "urdf": {
+        "left": "urdf/pointing_left.urdf",
+        "right": "urdf/pointing_right.urdf"
+    },
+    "mount": {
+        "left": {
+            "xyz": [
+                0,
+                0,
+                0
+            ],
+            "rpy": [
+                0,
+                0,
+                0
+            ]
+        },
+        "right": {
+            "xyz": [
+                0,
+                0,
+                0
+            ],
+            "rpy": [
+                0,
+                0,
+                0
+            ]
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "repository": "BrainCoTech/revo2_description",
+    "commit": "92cc697c7fa691db59404ce52344f3969a5ef7a6",
+    "license": "LICENSE",
+    "urdf": {
+        "left": "urdf/revo2_left_hand.urdf",
+        "right": "urdf/revo2_right_hand.urdf"
+    },
+    "mount": {
+        "left": {"xyz": [0, 0, 0], "rpy": [0, 0, 0]},
+        "right": {"xyz": [0, 0, 0], "rpy": [0, 0, 0]}
+    }
+}
