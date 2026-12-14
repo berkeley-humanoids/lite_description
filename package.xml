@@ -12,10 +12,9 @@
     `lite_description.workflow` Python package makes every artifact from Onshape CAD, so
     do not hand-edit them.
 
-    Git holds only the inputs of each stock hand under lite_description/robots/hands/. The build
-    downloads the vendor URDF and meshes of each hand and installs its URDF, xacro and
-    meshes. The `hand` xacro arg of `lite` and `lite_pro` attaches a hand to the mount
-    frame at each wrist. Build with -DLITE_DESCRIPTION_HANDS=OFF to skip the download.
+    The `hand` xacro arg of `lite` and `lite_pro` attaches a hand at the wrists. The build
+    downloads the vendor files of each stock hand. Build with -DLITE_DESCRIPTION_HANDS=OFF
+    to build without hands.
 
     The ros2_control hardware plugins (mock_components, mujoco_ros2_control,
     humanoid_devices_robstride) are referenced by pluginlib string only. They are not
