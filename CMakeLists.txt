@@ -11,9 +11,7 @@ install(
   PATTERN cad EXCLUDE
 )
 
-# Git holds the inputs of each hand in lite_description/hands/<hand>/. For a stock hand, the
-# build downloads the vendor URDF and meshes, which needs network access. The build generates
-# the hand files in the build directory and installs them to share/lite_description/hands/<hand>/.
+# A stock hand downloads its vendor files, so the build needs network access.
 option(LITE_DESCRIPTION_HANDS "Fetch the hands and install their URDF, xacro and meshes" ON)
 if(LITE_DESCRIPTION_HANDS)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)

@@ -16,7 +16,6 @@ def takes_hand(variant: str) -> bool:
 
 
 HAND_VARIANTS = [variant for variant in VARIANTS if takes_hand(variant)]
-# Each variant, and each variant that takes a hand with each hand.
 MODELS = [(variant, None) for variant in VARIANTS] + [(variant, hand) for variant in HAND_VARIANTS for hand in HANDS]
 MODEL_IDS = [variant if hand is None else f"{variant}+{hand}" for variant, hand in MODELS]
 

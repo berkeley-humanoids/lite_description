@@ -1,5 +1,4 @@
 {
-    "_comment": "ROS 2 hardware mapping for the bimanual Lite. Drives generation of xacro/lite_dummy.ros2_control.xacro. Joint position limits (lower/upper) are NOT declared here -- they are read from the URDF (single source, from CAD). torque_limit/current_limit are hardware caps distinct from the sim effort_limit in joint_properties.json. Mirrors Lite-Lowlevel-Python bimanual.yaml.",
 
     "interfaces": {
         "command": ["position", "velocity", "effort", "stiffness", "damping"],
@@ -21,7 +20,6 @@
     },
 
 
-    "_comment_neck": "The neck actuators are not on the bus. Its kinematic links live in the description xacro for robot_state_publisher, but it gets no group and no joints here until the hardware is wired (CAN ids 31..33 by convention).",
 
     "groups": [
         {"name": "left_arm",  "block_name": "LiteLeftArm",  "can_interface_arg": "can_interface_left"},

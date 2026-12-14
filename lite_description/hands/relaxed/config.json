@@ -1,5 +1,4 @@
 {
-    "_comment": "A rigid hand in a relaxed pose, with no joints. The meshes are the Onshape STL exports left_hand_relaxed.zip and right_hand_relaxed.zip of 2026-12-14. The origin of each mesh is at the center of the wrist face, the fingers point along -x (left) or +x (right), and the palm faces +z. Each URDF puts the mesh on the mount convention. The inertial is the inertia of the mesh at uniform density, scaled to 52 g, the mass of the placeholder hand and fingers of the CAD. Onshape has no material for the part. mount is the pose of the hand link in the mount frame, as URDF xyz (m) and rpy (rad).",
     "urdf": {
         "left": "urdf/relaxed_left.urdf",
         "right": "urdf/relaxed_right.urdf"

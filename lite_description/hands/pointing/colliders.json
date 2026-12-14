@@ -1,5 +1,4 @@
 {
-    "_comment": "The colliders of each link, in the link frame: a cylinder of [radius, length] (m) that the mjcf stage makes a capsule. Six capsules approximate the visual mesh: two along the palm, one for the mound at the base of the thumb, one across the curled fingers, one for the thumb and one for the index finger. A random search placed the capsules, to keep the surface of the mesh inside them and the empty volume small, as for the palm of the Revo 2. The capsule of the index finger then ends at the fingertip of the mesh. The positions and radii have a 0.5 mm resolution. The left hand mirrors the right hand.",
     "left_pointing_hand": [
         {
             "cylinder": [

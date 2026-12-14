@@ -1,5 +1,4 @@
 {
-    "_comment": "ROS 2 hardware mapping for lite_bimanual. Same actuators / CAN layout as lite_dummy: left arm ids 11..17 on can0, right arm ids 21..27 on can1. No neck on this variant. Position limits come from the URDF; torque/current are hardware caps distinct from the sim effort_limit.",
 
     "interfaces": {
         "command": ["position", "velocity", "effort", "stiffness", "damping"],

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The right pointing hand. The link frame is on the mount convention: z toward the fingertips, x out of the palm. -->
 <robot name="pointing_right">
   <link name="right_pointing_hand">
     <inertial>

@@ -49,16 +49,12 @@ _REQUIRED = object()
 def joint_property(joint: str, joint_properties: dict, key: str, default=_REQUIRED):
     """Return ``key`` of ``joint`` in joint_properties.json.
 
-    An exact joint name wins over a regex key. A key that starts with ``_`` is a note.
+    An exact joint name wins over a regex key.
     Without ``default``, a missing key raises ``ValueError``.
     """
     config = joint_properties.get(joint)
     if config is None:
-        config = next(
-            (value for pattern, value in joint_properties.items()
-             if not pattern.startswith("_") and re.fullmatch(pattern, joint)),
-            {},
-        )
+        config = next((value for pattern, value in joint_properties.items() if re.fullmatch(pattern, joint)), {})
     if key not in config:
         if default is not _REQUIRED:
             return default

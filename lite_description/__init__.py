@@ -15,7 +15,6 @@ from lite_description import compose
 
 ROBOTS_DIR = Path(__file__).parent / "robots"
 VARIANTS = tuple(sorted(path.name for path in ROBOTS_DIR.iterdir() if path.is_dir()))
-# The inputs of each hand. The generated files are in the cache directory.
 HANDS_DIR = Path(__file__).parent / "hands"
 HANDS = tuple(sorted(path.parent.name for path in HANDS_DIR.glob("*/config.json")))
 

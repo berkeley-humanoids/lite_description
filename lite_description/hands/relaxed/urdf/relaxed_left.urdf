@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The left relaxed hand. The link frame is on the mount convention: z toward the fingertips, x out of the palm. -->
 <robot name="relaxed_left">
   <link name="left_relaxed_hand">
     <inertial>

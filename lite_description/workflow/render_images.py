@@ -52,7 +52,6 @@ def render(model: mujoco.MjModel, data: mujoco.MjData, camera: mujoco.MjvCamera,
 
 def save_image(mjcf_path: Path, pose: dict[str, float], path: Path) -> None:
     """Render the model of ``mjcf_path`` in ``pose`` and save the two panels to ``path``."""
-    # Load the model with a key light, and the pose.
     spec = mujoco.MjSpec.from_file(str(mjcf_path))
     spec.worldbody.add_light(
         type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, dir=[-0.4, -0.6, -1.0], diffuse=[0.5, 0.5, 0.5],

@@ -23,9 +23,8 @@ def config(hand: str, name: str) -> dict:
     return json.loads((HANDS_DIR / hand / name).read_text())
 
 
-# A stock hand comes from a vendor repository. A hand with joint properties has fingers that move.
 STOCK_HANDS = [hand for hand in HANDS if "repository" in config(hand, "config.json")]
-JOINTED_HANDS = [hand for hand in HANDS if set(config(hand, "joint_properties.json")) - {"_comment"}]
+JOINTED_HANDS = [hand for hand in HANDS if config(hand, "joint_properties.json")]
 
 
 def hand_urdf(hand: str, side: str) -> ET.Element:

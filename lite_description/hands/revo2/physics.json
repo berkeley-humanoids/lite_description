@@ -1,5 +1,4 @@
 {
-    "_comment": "The contact excludes of each side, in the MJCF of that side. At rest, the palm capsules overlap the first link of each digit. MuJoCo welds a hand that is loaded alone to the world, and keeps the contacts of a body with its parent if the parent is welded to the world. The proximal link of the thumb sits in a recess of the palm that the mound capsule covers.",
     "exclude": [
         ["left_base_link", "left_thumb_metacarpal_link"],
         ["left_base_link", "left_thumb_proximal_link"],

@@ -9,7 +9,6 @@ from lite_description.workflow.urdf_to_mjcf import COLLISION_GROUP
 
 ROBOT_MJCFS = {path.stem: path for path in sorted(ROBOTS_DIR.glob("*/mjcf/*.xml"))}
 HAND_MJCFS = [f"{hand}_{side}" for hand in HANDS for side in compose.SIDES]
-# The MJCF of each variant, each scene that includes one, and each side of each hand.
 MJCF_NAMES = [*ROBOT_MJCFS, *HAND_MJCFS]
 
 

@@ -160,7 +160,7 @@ def build(urdf_path: Path, meshes_dir: Path, joint_properties: dict, physics: di
 
     # The other keys of physics.json are the <option> attributes. Without them, the MJCF has
     # no <option> and keeps the MuJoCo defaults.
-    options = {key: str(value) for key, value in physics.items() if not key.startswith("_")}
+    options = {key: str(value) for key, value in physics.items()}
     if options:
         root.insert(list(root).index(root.find("compiler")) + 1, ET.Element("option", options))
 

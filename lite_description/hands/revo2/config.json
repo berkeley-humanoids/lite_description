@@ -1,5 +1,4 @@
 {
-    "_comment": "The BrainCo Revo 2 hand, from revo2_description 1.1.1. The fetch stage downloads the URDF of each side, its meshes and the license file from the repository at this commit. mount is the pose of the base link of the hand in the mount frame, as URDF xyz (m) and rpy (rad).",
     "repository": "BrainCoTech/revo2_description",
     "commit": "92cc697c7fa691db59404ce52344f3969a5ef7a6",
     "license": "LICENSE",

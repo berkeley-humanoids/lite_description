@@ -102,7 +102,6 @@ def compose_mjcf(robot_mjcf: Path, hand_mjcfs: dict[str, Path], name: str) -> ET
     root = ET.parse(robot_mjcf).getroot()
     root.set("model", name)
     _absolute_mjcf_meshes(root, robot_mjcf)
-    # {body: the body that carries it}
     carriers = {child.get("name"): body.get("name") for body in root.iter("body") for child in body.findall("body")}
     for side, hand_mjcf in hand_mjcfs.items():
         mount = root.find(f".//body[@name='{mount_link(side)}']")
