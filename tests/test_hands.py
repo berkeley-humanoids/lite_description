@@ -1,4 +1,5 @@
 """Check the generated files of each hand, and each variant that takes a hand with each hand."""
+import json
 from pathlib import Path
 import shutil
 import xml.etree.ElementTree as ET
@@ -16,6 +17,15 @@ from .test_models import HAND_VARIANTS
 SIDES = compose.SIDES
 HAND_SIDES = [(hand, side) for hand in HANDS for side in SIDES]
 COMPOSED = [(variant, hand) for variant in HAND_VARIANTS for hand in HANDS]
+
+
+def config(hand: str, name: str) -> dict:
+    return json.loads((HANDS_DIR / hand / name).read_text())
+
+
+# A stock hand comes from a vendor repository. A hand with joint properties has fingers that move.
+STOCK_HANDS = [hand for hand in HANDS if "repository" in config(hand, "config.json")]
+JOINTED_HANDS = [hand for hand in HANDS if set(config(hand, "joint_properties.json")) - {"_comment"}]
 
 
 def hand_urdf(hand: str, side: str) -> ET.Element:
@@ -79,7 +89,7 @@ def test_generated_files_carry_the_banner(hand):
         assert banner in path.read_text(), f"{path} has no banner"
 
 
-@pytest.mark.parametrize("hand", HANDS)
+@pytest.mark.parametrize("hand", STOCK_HANDS)
 def test_hand_dir_has_the_vendor_license(hand):
     assert (get_hand_dir(hand) / "LICENSE").is_file()
 
@@ -96,7 +106,8 @@ def test_ament_build_writes_the_cached_files(hand, tmp_path):
     """The ament build runs the stages in its build directory, as get_hand_dir runs them in the cache."""
     hand_stages.main([hand, str(tmp_path)])
     cached = get_hand_dir(hand)
-    for name in [*(f"urdf/{hand}_{side}.urdf" for side in SIDES), f"xacro/{hand}.xacro", "LICENSE"]:
+    names = [*(f"urdf/{hand}_{side}.urdf" for side in SIDES), f"xacro/{hand}.xacro"]
+    for name in names + (["LICENSE"] if hand in STOCK_HANDS else []):
         assert (tmp_path / name).read_bytes() == (cached / name).read_bytes(), name
 
 
@@ -112,7 +123,7 @@ def test_a_changed_input_gives_a_new_hand_dir(monkeypatch, tmp_path):
     assert hand_stages.output_dir(hand) != before
 
 
-@pytest.mark.parametrize(("hand", "side"), HAND_SIDES)
+@pytest.mark.parametrize(("hand", "side"), [(hand, side) for hand in JOINTED_HANDS for side in SIDES])
 def test_each_mimic_joint_is_a_joint_equality_without_an_actuator(hand, side):
     mimics = robot_model.mimic_joints(hand_urdf(hand, side))
     assert mimics, "the hand has no mimic joint"
@@ -169,7 +180,9 @@ def test_spec_attaches_to_a_scene(variant, hand):
     model = scene.compile()
     for field in ("njnt", "nu", "neq", "nmesh"):
         assert getattr(model, field) == getattr(expected, field), field
-    assert mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, "robot/right_index_proximal_joint") >= 0
+    base = robot_model.root_link(hand_urdf(hand, "right"))
+    base = hand_urdf(hand, "right").find(f"joint/parent[@link='{base}']/../child").get("link")
+    assert mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"robot/{base}") >= 0
 
 
 @pytest.mark.parametrize(("variant", "hand"), COMPOSED)
@@ -190,7 +203,7 @@ def test_composed_model_has_no_hand_contacts_at_rest(variant, hand):
     assert not contacts_with(model, data, bodies_of(model, names))
 
 
-@pytest.mark.parametrize(("variant", "hand"), COMPOSED)
+@pytest.mark.parametrize(("variant", "hand"), [(variant, hand) for variant, hand in COMPOSED if hand in JOINTED_HANDS])
 def test_couplings_hold_while_the_fingers_close(variant, hand):
     """Hold the robot, close each digit to 60% of its range, and step 1 s.
 

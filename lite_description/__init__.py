@@ -2,8 +2,8 @@
 
 Each robot path names a file inside the installed package. A URDF or MJCF reaches its meshes
 by a path relative to its own directory, so open the file where it lies instead of copying it
-out. Hands are not in the package: the first use of a hand downloads it from its vendor and
-generates its files in the cache directory. A robot with a hand is written to the cache
+out. The generated hand files are not in the package: the first use of a hand fetches it,
+from its vendor for a stock hand, and generates its files in the cache directory. A robot with a hand is written to the cache
 directory too, with absolute mesh paths.
 """
 
@@ -70,11 +70,11 @@ def get_hand_dir(hand: str) -> Path:
     """Return the directory of the generated files of ``hand``.
 
     The directory has ``urdf/<hand>_<side>.urdf``, ``mjcf/<hand>_<side>.xml``,
-    ``xacro/<hand>.xacro``, ``meshes/visual/`` and the vendor ``LICENSE``. The root link of
-    each side is the mount frame ``<side>_hand_mount``.
+    ``xacro/<hand>.xacro``, ``meshes/visual/`` and, for a stock hand, the vendor ``LICENSE``.
+    The root link of each side is the mount frame ``<side>_hand_mount``.
 
-    The first call downloads the vendor files at the commit in ``hands/<hand>/config.json``,
-    and generates the files in ``<cache>/hands/<hand>/``. Later calls use these files again,
+    For a stock hand, the first call downloads the vendor files at the commit in
+    ``hands/<hand>/config.json``. The first call generates the files in ``<cache>/hands/<hand>/``. Later calls use these files again,
     until the inputs of the hand or the generator change. The MJCF is generated only if
     ``mujoco`` is installed.
 

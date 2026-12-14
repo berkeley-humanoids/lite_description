@@ -11,10 +11,10 @@ install(
   PATTERN cad EXCLUDE
 )
 
-# Git holds only the inputs of each stock hand, in lite_description/hands/<hand>/. The build
-# downloads the vendor URDF and meshes, generates the hand files in the build directory, and
-# installs them to share/lite_description/hands/<hand>/. The download needs network access.
-option(LITE_DESCRIPTION_HANDS "Download the stock hands and install their URDF, xacro and meshes" ON)
+# Git holds the inputs of each hand in lite_description/hands/<hand>/. For a stock hand, the
+# build downloads the vendor URDF and meshes, which needs network access. The build generates
+# the hand files in the build directory and installs them to share/lite_description/hands/<hand>/.
+option(LITE_DESCRIPTION_HANDS "Fetch the hands and install their URDF, xacro and meshes" ON)
 if(LITE_DESCRIPTION_HANDS)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   file(GLOB generator_sources CONFIGURE_DEPENDS
@@ -23,14 +23,14 @@ if(LITE_DESCRIPTION_HANDS)
   foreach(hand_config ${hand_configs})
     get_filename_component(hand_inputs_dir ${hand_config} DIRECTORY)
     get_filename_component(hand ${hand_inputs_dir} NAME)
-    file(GLOB hand_inputs CONFIGURE_DEPENDS ${hand_inputs_dir}/*.json)
+    file(GLOB_RECURSE hand_inputs CONFIGURE_DEPENDS ${hand_inputs_dir}/*)
     set(hand_dir ${CMAKE_CURRENT_BINARY_DIR}/hands/${hand})
     add_custom_command(
       OUTPUT ${hand_dir}/xacro/${hand}.xacro
       COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}
         ${Python3_EXECUTABLE} -m lite_description.workflow.hand ${hand} ${hand_dir}
       DEPENDS ${hand_inputs} ${generator_sources}
-      COMMENT "Downloading the ${hand} hand and generating its files"
+      COMMENT "Fetching the ${hand} hand and generating its files"
       VERBATIM
     )
     add_custom_target(${hand}_hand ALL DEPENDS ${hand_dir}/xacro/${hand}.xacro)
