@@ -1,4 +1,7 @@
-"""Finalize the URDF hub in place: effort and velocity limits, mesh paths and the banner.
+"""Finalize the URDF hub in place: the link frames, effort and velocity limits, mesh paths and the banner.
+
+If the variant has ``cad/frames.json``, ``frames.apply`` checks the mate connectors and turns the
+link frames. See docs/frames.md.
 
 The hub has no ``base_link``, because only ROS and KDL need it. Thus this stage is
 idempotent, and the MJCF has the CAD root link as its root. The description xacro adds
@@ -11,6 +14,8 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from lite_description import robot_model
+
+from . import frames
 
 
 def set_limits(root: ET.Element, joint_properties: dict) -> None:
@@ -36,6 +41,7 @@ def generate(robot_dir: Path) -> list[Path]:
     joint_properties = json.loads((robot_dir / "cad" / "joint_properties.json").read_text())
     tree = robot_model.parse(hub)
     root = tree.getroot()
+    frames.apply(root, robot_dir)
     set_limits(root, joint_properties)
     robot_model.rewrite_mesh_filenames(root, lambda name: f"../meshes/visual/{name}")
     robot_model.set_banner(root, robot_model.autogen_comment(robot))

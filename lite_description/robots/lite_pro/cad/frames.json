@@ -1,0 +1,20 @@
+{
+    "_note": "See docs/frames.md. The reference pose is the A pose.",
+    "reference_pose": {
+        "left_shoulder_pitch": 0,
+        "left_shoulder_roll": -90,
+        "left_shoulder_yaw": -10,
+        "right_shoulder_pitch": 0,
+        "right_shoulder_roll": 90,
+        "right_shoulder_yaw": 10
+    },
+    "reference_axes": {
+        "left_shoulder_yaw": [0, 0, 1],
+        "left_elbow_pitch": [0, 1, 0],
+        "right_shoulder_yaw": [0, 0, 1],
+        "right_elbow_pitch": [0, 1, 0]
+    },
+    "x_along_next": [
+        "(left|right)_shoulder_pitch"
+    ]
+}

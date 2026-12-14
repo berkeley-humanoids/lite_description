@@ -16,7 +16,7 @@ uv run lite-description-generate lite_dummy --force            # Export from Ons
 | Stage | Module | Reads | Writes |
 |---|---|---|---|
 | `onshape` | `onshape_to_urdf` | `cad/config.json`, `cad/scad/` | `urdf/<variant>.urdf`, `meshes/visual/` |
-| `urdf` | `finalize_urdf` | `urdf/<variant>.urdf`, `cad/joint_properties.json` | `urdf/<variant>.urdf`, in place |
+| `urdf` | `finalize_urdf` | `urdf/<variant>.urdf`, `cad/joint_properties.json`, `cad/frames.json` | `urdf/<variant>.urdf`, in place |
 | `mjcf` | `urdf_to_mjcf` | `urdf/<variant>.urdf`, `cad/joint_properties.json`, `cad/physics.json` | `mjcf/<variant>.xml` |
 | `xacro` | `urdf_to_xacro` | `urdf/<variant>.urdf`, `cad/ros2_control.json` | `xacro/<variant>.*.xacro` |
 
@@ -41,6 +41,7 @@ The inputs of each variant are in `robots/<variant>/cad/`:
 - `physics.json`: the MuJoCo `<option>`, and the opt-in free joint, base IMU, foot contact model and contact excludes.
 - `ros2_control.json`: the hardware map. A variant without this file gets a model-only xacro.
 - `scad/`: the collider sources.
+- `frames.json`: the A pose and the joints of rule 4. If a variant has this file, the `urdf` stage checks its mate connectors and turns its link frames. See [Frames](frames.md).
 
 ## Edit colliders
 
@@ -85,6 +86,12 @@ After a change to the meshes or the colliders, render the images of the README a
 MUJOCO_GL=egl uv run --group docs python -m lite_description.workflow.render_images
 ```
 
+To render the images of [Frames](frames.md), run this command:
+
+```bash
+MUJOCO_GL=egl uv run --group docs python -m lite_description.workflow.render_frames
+```
+
 ## Run the tests
 
 ```bash
@@ -98,6 +105,8 @@ The tests check these properties of each variant, and of each variant that takes
 - the mass properties
 - the match of the committed xacro with the generator
 - the match of the visual mesh files with the URDF
+
+For each variant with `cad/frames.json`, the tests also check the link frames. Each link frame must be parallel to the root frame in the A pose, in the URDF and the MJCF. The conversion must not move the model, and the check must find each wrong mate connector.
 
 The hand tests also check the contacts at rest. For a hand with joints, they check the mimic equalities, the actuators and the finger couplings in motion. The first test run downloads each stock hand, as described in [Hands](hands.md#download-and-cache).
 
