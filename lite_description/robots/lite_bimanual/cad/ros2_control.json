@@ -21,10 +21,10 @@
 
     "hardware_params": {"write_firmware_limits": "true"},
 
-    "current_gains": {
-        "rs-00": {"current_kp": 0.7323, "current_ki": 0.1943, "current_filter_gain": 0.376},
-        "rs-02": {"current_kp": 0.4515, "current_ki": 0.1121, "current_filter_gain": 0.376},
-        "rs-05": {"current_kp": 1.3406, "current_ki": 0.1871, "current_filter_gain": 0.376}
+    "firmware_gains": {
+        "rs-00": {"current_kp": 0.7323, "current_ki": 0.1943, "current_filter_gain": 0.376, "velocity_filter_gain": 0.05},
+        "rs-02": {"current_kp": 0.4515, "current_ki": 0.1121, "current_filter_gain": 0.376, "velocity_filter_gain": 0.1},
+        "rs-05": {"current_kp": 1.3406, "current_ki": 0.1871, "current_filter_gain": 0.376, "velocity_filter_gain": 0.05}
     },
 
     "groups": [

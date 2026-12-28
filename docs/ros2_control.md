@@ -24,7 +24,7 @@ Each backend has one `<ros2_control>` block for each CAN bus, with the same comp
 
 `RobstrideSystem` can write these optional values of `cad/ros2_control.json` to the motors at each activation. It reads each value back and does not enable the motors of that CAN bus if one of them is different.
 
-- `current_gains`: the current-loop gains of each motor model.
+- `firmware_gains`: the current-loop gains and the velocity filter gain of each motor model.
 - `"hardware_params": {"write_firmware_limits": "true"}`: also writes the `torque_limit` and the `current_limit` of each joint.
 
 Only `lite_bimanual` sets them. The motors of the other variants keep their stored values.

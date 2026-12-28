@@ -142,14 +142,14 @@ def build_hand_xacro(roots: dict[str, ET.Element], hand: str, banner: str) -> st
 # ---------------------------------------------------------------------------
 
 
-def _joint_macro(robot: str, command: list[str], state: list[str], current_gains: dict) -> str:
+def _joint_macro(robot: str, command: list[str], state: list[str], firmware_gains: dict) -> str:
     """Return the joint macro."""
     lines = [f'      <command_interface name="{n}"/>' for n in command]
     lines += [f'      <state_interface name="{n}"/>' for n in state]
     interfaces = "\n".join(lines)
     hardware = ("can_id", "model", "direction",
                 "lower_limit", "upper_limit", "torque_limit", "current_limit",
-                *(next(iter(current_gains.values())) if current_gains else ()))
+                *(next(iter(firmware_gains.values())) if firmware_gains else ()))
     header = f"""  <!-- One joint: {len(command)} command + {len(state)} state interfaces (MIT mode).
        The params are read by humanoid_devices_robstride. The mock and MuJoCo backends
        ignore params they do not know, so this one macro serves all three. -->"""
@@ -163,7 +163,7 @@ def _joint_macro(robot: str, command: list[str], state: list[str], current_gains
   </xacro:macro>"""
 
 
-def _joint_call(robot: str, joint: dict, limits: dict, current_gains: dict) -> str:
+def _joint_call(robot: str, joint: dict, limits: dict, firmware_gains: dict) -> str:
     """Return one joint-macro instantiation, with position limits taken from the URDF."""
     limit = limits[joint["name"]]
     attributes = [
@@ -176,15 +176,15 @@ def _joint_call(robot: str, joint: dict, limits: dict, current_gains: dict) -> s
         f'torque_limit="{joint["torque_limit"]}"',
         f'current_limit="{joint["current_limit"]}"',
     ]
-    if current_gains:
-        attributes += [f'{param}="{gain}"' for param, gain in current_gains[joint["model"]].items()]
+    if firmware_gains:
+        attributes += [f'{param}="{gain}"' for param, gain in firmware_gains[joint["model"]].items()]
     head = f"    <xacro:{robot}_joint "
     return f"{head}{_pack(attributes, ' ' * len(head))}/>"
 
 
-def _group_macro(robot: str, group: str, joints: list[dict], limits: dict, current_gains: dict) -> str:
+def _group_macro(robot: str, group: str, joints: list[dict], limits: dict, firmware_gains: dict) -> str:
     """Return the macro that instantiates every joint of one group."""
-    calls = "\n".join(_joint_call(robot, joint, limits, current_gains) for joint in joints)
+    calls = "\n".join(_joint_call(robot, joint, limits, firmware_gains) for joint in joints)
     return f"""{_macro_open(f"{robot}_{group}_joints", [])}
 {calls}
   </xacro:macro>"""
@@ -299,16 +299,16 @@ def build_ros2_control_xacro(robot: str, ros2_control: dict, limits: dict) -> st
     state = ros2_control["interfaces"]["state"]
     groups = ros2_control["groups"]
     imu = ros2_control.get("imu")
-    current_gains = ros2_control.get("current_gains", {})
+    firmware_gains = ros2_control.get("firmware_gains", {})
     args = list(ros2_control["args"])
     # The real macro takes every arg except the backend switches, which only the top
     # macro reads. An arg a robot does not have (imu_port, imu_mount_rpy) is absent
     # everywhere, so ros2_control.json's `args` is the single source for both lists.
     real_params = [a for a in args if a not in (MOCK_ARG, SIM_ARG)]
 
-    parts = [_joint_macro(robot, command, state, current_gains)]
+    parts = [_joint_macro(robot, command, state, firmware_gains)]
     parts += [
-        _group_macro(robot, group["name"], joints_by_group[group["name"]], limits, current_gains)
+        _group_macro(robot, group["name"], joints_by_group[group["name"]], limits, firmware_gains)
         for group in groups
     ]
     parts += [
