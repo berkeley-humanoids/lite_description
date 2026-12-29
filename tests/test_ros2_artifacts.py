@@ -38,7 +38,8 @@ requires_xacro = pytest.mark.skipif(
 
 # The peak load (Nm) and its phase current (Apk) from the RobStride manuals, 2025-10-13.
 # The firmware lowers a larger limit_cur, and then the driver does not enable the motors.
-DATASHEET_PEAK = {"rs-00": (14.0, 15.5), "rs-02": (17.0, 23.0), "rs-05": (5.5, 11.0)}
+DATASHEET_PEAK = {"rs-00": (14.0, 15.5), "rs-02": (17.0, 23.0), "rs-05": (5.5, 11.0),
+                  "rs-06": (36.0, 57.0)}
 
 
 def ros2_control(variant: str) -> dict:

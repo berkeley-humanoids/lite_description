@@ -27,7 +27,7 @@ Each backend has one `<ros2_control>` block for each CAN bus, with the same comp
 - `firmware_gains`: the current-loop gains and the velocity filter gain of each motor model.
 - `"hardware_params": {"write_firmware_limits": "true"}`: also writes the `torque_limit` and the `current_limit` of each joint.
 
-Only `lite_bimanual` sets them. The motors of the other variants keep their stored values.
+`lite_bimanual` and `lite_biped_alpha` set them. The motors of the other variants keep their stored values.
 
 ## Args
 
