@@ -7,7 +7,8 @@
        ignore params they do not know, so this one macro serves all three. -->
   <xacro:macro name="lite_biped_alpha_joint"
                params="name can_id model direction lower_limit upper_limit torque_limit
-                       current_limit">
+                       current_limit current_kp current_ki current_filter_gain
+                       velocity_filter_gain">
     <joint name="${name}">
       <command_interface name="position"/>
       <command_interface name="velocity"/>
@@ -24,55 +25,79 @@
       <param name="upper_limit">${upper_limit}</param>
       <param name="torque_limit">${torque_limit}</param>
       <param name="current_limit">${current_limit}</param>
+      <param name="current_kp">${current_kp}</param>
+      <param name="current_ki">${current_ki}</param>
+      <param name="current_filter_gain">${current_filter_gain}</param>
+      <param name="velocity_filter_gain">${velocity_filter_gain}</param>
     </joint>
   </xacro:macro>
 
   <xacro:macro name="lite_biped_alpha_left_leg_joints">
     <xacro:lite_biped_alpha_joint name="left_hip_pitch" can_id="31" model="rs-06" direction="-1"
                                   lower_limit="-2.35619" upper_limit="0.785398"
-                                  torque_limit="36.0" current_limit="43"/>
+                                  torque_limit="36.0" current_limit="57" current_kp="0.2027"
+                                  current_ki="0.0956" current_filter_gain="0.314"
+                                  velocity_filter_gain="0.1"/>
     <xacro:lite_biped_alpha_joint name="left_hip_roll" can_id="32" model="rs-06" direction="1"
                                   lower_limit="-0.349066" upper_limit="1.5708" torque_limit="36.0"
-                                  current_limit="43"/>
+                                  current_limit="57" current_kp="0.2027" current_ki="0.0956"
+                                  current_filter_gain="0.314" velocity_filter_gain="0.1"/>
     <xacro:lite_biped_alpha_joint name="left_hip_yaw" can_id="33" model="rs-02" direction="1"
                                   lower_limit="-1.5708" upper_limit="1.5708" torque_limit="17.0"
-                                  current_limit="27"/>
+                                  current_limit="23" current_kp="0.1806" current_ki="0.1121"
+                                  current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_biped_alpha_joint name="left_knee_pitch" can_id="34" model="rs-06" direction="-1"
                                   lower_limit="0.0" upper_limit="2.35619" torque_limit="36.0"
-                                  current_limit="43"/>
+                                  current_limit="57" current_kp="0.2027" current_ki="0.0956"
+                                  current_filter_gain="0.314" velocity_filter_gain="0.1"/>
     <xacro:lite_biped_alpha_joint name="left_ankle_yaw" can_id="35" model="rs-00" direction="1"
                                   lower_limit="-1.5708" upper_limit="1.5708" torque_limit="14.0"
-                                  current_limit="16"/>
+                                  current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
+                                  current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_biped_alpha_joint name="left_ankle_pitch" can_id="36" model="rs-00" direction="1"
                                   lower_limit="-0.523599" upper_limit="0.872665"
-                                  torque_limit="14.0" current_limit="16"/>
+                                  torque_limit="14.0" current_limit="15.5" current_kp="0.2929"
+                                  current_ki="0.1943" current_filter_gain="0.376"
+                                  velocity_filter_gain="0.025"/>
     <xacro:lite_biped_alpha_joint name="left_ankle_roll" can_id="37" model="rs-05" direction="-1"
                                   lower_limit="-0.349066" upper_limit="0.349066"
-                                  torque_limit="5.5" current_limit="14"/>
+                                  torque_limit="5.5" current_limit="11" current_kp="0.5362"
+                                  current_ki="0.1871" current_filter_gain="0.376"
+                                  velocity_filter_gain="0.025"/>
   </xacro:macro>
 
   <xacro:macro name="lite_biped_alpha_right_leg_joints">
     <xacro:lite_biped_alpha_joint name="right_hip_pitch" can_id="41" model="rs-06" direction="1"
                                   lower_limit="-2.35619" upper_limit="0.785398"
-                                  torque_limit="36.0" current_limit="43"/>
+                                  torque_limit="36.0" current_limit="57" current_kp="0.2027"
+                                  current_ki="0.0956" current_filter_gain="0.314"
+                                  velocity_filter_gain="0.1"/>
     <xacro:lite_biped_alpha_joint name="right_hip_roll" can_id="42" model="rs-06" direction="1"
                                   lower_limit="-1.5708" upper_limit="0.349066" torque_limit="36.0"
-                                  current_limit="43"/>
+                                  current_limit="57" current_kp="0.2027" current_ki="0.0956"
+                                  current_filter_gain="0.314" velocity_filter_gain="0.1"/>
     <xacro:lite_biped_alpha_joint name="right_hip_yaw" can_id="43" model="rs-02" direction="1"
                                   lower_limit="-1.5708" upper_limit="1.5708" torque_limit="17.0"
-                                  current_limit="27"/>
+                                  current_limit="23" current_kp="0.1806" current_ki="0.1121"
+                                  current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_biped_alpha_joint name="right_knee_pitch" can_id="44" model="rs-06" direction="1"
                                   lower_limit="0.0" upper_limit="2.35619" torque_limit="36.0"
-                                  current_limit="43"/>
+                                  current_limit="57" current_kp="0.2027" current_ki="0.0956"
+                                  current_filter_gain="0.314" velocity_filter_gain="0.1"/>
     <xacro:lite_biped_alpha_joint name="right_ankle_yaw" can_id="45" model="rs-00" direction="1"
                                   lower_limit="-1.5708" upper_limit="1.5708" torque_limit="14.0"
-                                  current_limit="16"/>
+                                  current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
+                                  current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_biped_alpha_joint name="right_ankle_pitch" can_id="46" model="rs-00"
                                   direction="-1" lower_limit="-0.523599" upper_limit="0.872665"
-                                  torque_limit="14.0" current_limit="16"/>
+                                  torque_limit="14.0" current_limit="15.5" current_kp="0.2929"
+                                  current_ki="0.1943" current_filter_gain="0.376"
+                                  velocity_filter_gain="0.025"/>
     <xacro:lite_biped_alpha_joint name="right_ankle_roll" can_id="47" model="rs-05" direction="-1"
                                   lower_limit="-0.349066" upper_limit="0.349066"
-                                  torque_limit="5.5" current_limit="14"/>
+                                  torque_limit="5.5" current_limit="11" current_kp="0.5362"
+                                  current_ki="0.1871" current_filter_gain="0.376"
+                                  velocity_filter_gain="0.025"/>
   </xacro:macro>
 
   <!-- Mock and MuJoCo backends. One block per bus, carrying the same component
@@ -145,6 +170,7 @@
         <plugin>humanoid_devices_robstride/RobstrideSystem</plugin>
         <param name="can_interface">${can_interface_left}</param>
         <param name="calibration_file">${calibration_file}</param>
+        <param name="write_firmware_limits">true</param>
       </hardware>
       <xacro:lite_biped_alpha_left_leg_joints/>
     </ros2_control>
@@ -153,6 +179,7 @@
         <plugin>humanoid_devices_robstride/RobstrideSystem</plugin>
         <param name="can_interface">${can_interface_right}</param>
         <param name="calibration_file">${calibration_file}</param>
+        <param name="write_firmware_limits">true</param>
       </hardware>
       <xacro:lite_biped_alpha_right_leg_joints/>
     </ros2_control>

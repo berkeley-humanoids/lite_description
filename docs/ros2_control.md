@@ -27,7 +27,16 @@ Each backend has one `<ros2_control>` block for each CAN bus, with the same comp
 - `firmware_gains`: the current-loop gains and the velocity filter gain of each motor model.
 - `"hardware_params": {"write_firmware_limits": "true"}`: also writes the `torque_limit` and the `current_limit` of each joint.
 
-Only `lite_bimanual` sets them. The motors of the other variants keep their stored values.
+`lite_bimanual`, `lite_biped` and `lite_biped_alpha` set them. The motors of `lite_dummy` keep their stored values.
+
+| Motor | Current loop | Velocity filter gain | Current limit | Largest `kd` |
+|---|---|---|---|---|
+| `rs-00` | 200 Hz | 0.025 (80 Hz) | 15.5 A | 2 |
+| `rs-02` | 200 Hz | 0.025 (80 Hz) | 23 A | 5 |
+| `rs-05` | 200 Hz | 0.025 (80 Hz) | 11 A | 0.5 |
+| `rs-06` | 400 Hz | 0.1 (factory value) | 57 A | 12 |
+
+With these gains, the motors can ring at a `kd` above the limit in the table. Before you install this description on a robot, make sure that its controllers stay within the limits.
 
 ## Args
 
