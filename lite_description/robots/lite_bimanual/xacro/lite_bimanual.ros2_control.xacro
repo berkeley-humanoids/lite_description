@@ -35,62 +35,62 @@
   <xacro:macro name="lite_bimanual_left_arm_joints">
     <xacro:lite_bimanual_joint name="left_shoulder_pitch" can_id="11" model="rs-02" direction="-1"
                                lower_limit="-3.14159" upper_limit="0.785398" torque_limit="17"
-                               current_limit="23" current_kp="0.4515" current_ki="0.1121"
+                               current_limit="23" current_kp="0.1806" current_ki="0.1121"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="left_shoulder_roll" can_id="12" model="rs-00" direction="-1"
                                lower_limit="-1.5708" upper_limit="1.91986" torque_limit="14"
-                               current_limit="15.5" current_kp="0.7323" current_ki="0.1943"
+                               current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="left_shoulder_yaw" can_id="13" model="rs-00" direction="1"
                                lower_limit="-2.0944" upper_limit="2.0944" torque_limit="14"
-                               current_limit="15.5" current_kp="0.7323" current_ki="0.1943"
+                               current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="left_elbow_pitch" can_id="14" model="rs-00" direction="-1"
                                lower_limit="-2.35619" upper_limit="0.0" torque_limit="14"
-                               current_limit="15.5" current_kp="0.7323" current_ki="0.1943"
+                               current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="left_wrist_yaw" can_id="15" model="rs-05" direction="1"
                                lower_limit="-2.0944" upper_limit="2.0944" torque_limit="4.0"
-                               current_limit="11" current_kp="1.3406" current_ki="0.1871"
+                               current_limit="11" current_kp="0.5362" current_ki="0.1871"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="left_wrist_roll" can_id="16" model="rs-05" direction="-1"
                                lower_limit="-0.698132" upper_limit="0.698132" torque_limit="4.0"
-                               current_limit="11" current_kp="1.3406" current_ki="0.1871"
+                               current_limit="11" current_kp="0.5362" current_ki="0.1871"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="left_wrist_pitch" can_id="17" model="rs-05" direction="-1"
                                lower_limit="-0.785398" upper_limit="0.785398" torque_limit="4.0"
-                               current_limit="11" current_kp="1.3406" current_ki="0.1871"
+                               current_limit="11" current_kp="0.5362" current_ki="0.1871"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
   </xacro:macro>
 
   <xacro:macro name="lite_bimanual_right_arm_joints">
     <xacro:lite_bimanual_joint name="right_shoulder_pitch" can_id="21" model="rs-02" direction="1"
                                lower_limit="-3.14159" upper_limit="0.785398" torque_limit="17"
-                               current_limit="23" current_kp="0.4515" current_ki="0.1121"
+                               current_limit="23" current_kp="0.1806" current_ki="0.1121"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="right_shoulder_roll" can_id="22" model="rs-00" direction="-1"
                                lower_limit="-1.91986" upper_limit="1.5708" torque_limit="14"
-                               current_limit="15.5" current_kp="0.7323" current_ki="0.1943"
+                               current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="right_shoulder_yaw" can_id="23" model="rs-00" direction="1"
                                lower_limit="-2.0944" upper_limit="2.0944" torque_limit="14"
-                               current_limit="15.5" current_kp="0.7323" current_ki="0.1943"
+                               current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="right_elbow_pitch" can_id="24" model="rs-00" direction="1"
                                lower_limit="-2.35619" upper_limit="0.0" torque_limit="14"
-                               current_limit="15.5" current_kp="0.7323" current_ki="0.1943"
+                               current_limit="15.5" current_kp="0.2929" current_ki="0.1943"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="right_wrist_yaw" can_id="25" model="rs-05" direction="1"
                                lower_limit="-2.0944" upper_limit="2.0944" torque_limit="4.0"
-                               current_limit="11" current_kp="1.3406" current_ki="0.1871"
+                               current_limit="11" current_kp="0.5362" current_ki="0.1871"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="right_wrist_roll" can_id="26" model="rs-05" direction="1"
                                lower_limit="-0.698132" upper_limit="0.698132" torque_limit="4.0"
-                               current_limit="11" current_kp="1.3406" current_ki="0.1871"
+                               current_limit="11" current_kp="0.5362" current_ki="0.1871"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
     <xacro:lite_bimanual_joint name="right_wrist_pitch" can_id="27" model="rs-05" direction="-1"
                                lower_limit="-0.785398" upper_limit="0.785398" torque_limit="4.0"
-                               current_limit="11" current_kp="1.3406" current_ki="0.1871"
+                               current_limit="11" current_kp="0.5362" current_ki="0.1871"
                                current_filter_gain="0.376" velocity_filter_gain="0.025"/>
   </xacro:macro>
 
