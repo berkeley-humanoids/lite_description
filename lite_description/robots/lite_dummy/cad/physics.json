@@ -1,7 +1,0 @@
-{
-    "timestep": 0.001,
-    "integrator": "implicitfast",
-    "solver": "Newton",
-    "cone": "elliptic",
-    "impratio": 10
-}

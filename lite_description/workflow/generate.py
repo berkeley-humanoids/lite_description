@@ -12,8 +12,8 @@ The onshape stage costs about 1000 Onshape API requests. Thus it runs only if th
 missing, if ``--force`` is given, or if ``--only`` names it.
 
 Usage:
-  lite-description-generate lite_dummy
-  lite-description-generate lite_dummy --only mjcf,xacro
+  lite-description-generate lite_bimanual
+  lite-description-generate lite_bimanual --only mjcf,xacro
 """
 
 import argparse

@@ -4,7 +4,7 @@ This stage runs onshape-to-robot on ``cad/`` and moves its output to ``urdf/<rob
 and ``meshes/visual/``. An export costs about 1000 Onshape API requests.
 
 Usage:
-  lite-description-onshape-to-urdf lite_dummy --keep-assets
+  lite-description-onshape-to-urdf lite_bimanual --keep-assets
 """
 
 import argparse
