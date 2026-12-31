@@ -37,7 +37,7 @@ requires_xacro = pytest.mark.skipif(
 
 
 # The peak load (Nm) and its phase current (Apk) from the RobStride manuals, 2025-10-13.
-# The firmware lowers a larger limit_cur, and then the driver does not enable the motors.
+# The firmware lowers a larger limit_cur, and then the driver does not enable the actuators.
 DATASHEET_PEAK = {"rs-00": (14.0, 15.5), "rs-02": (17.0, 23.0), "rs-05": (5.5, 11.0),
                   "rs-06": (36.0, 57.0)}
 
@@ -119,14 +119,14 @@ def test_joint_macros_are_backend_agnostic(variant):
 def test_written_limits_are_within_the_datasheet(variant):
     config = ros2_control(variant)
     if config.get("hardware_params", {}).get("write_firmware_limits") != "true":
-        pytest.skip("the motors keep their stored limits")
+        pytest.skip("the actuators keep their stored limits")
     for joint in config["joints"]:
         torque, current = DATASHEET_PEAK[joint["model"]]
         assert 0 < joint["torque_limit"] <= torque, joint["name"]
         assert 0 < joint["current_limit"] <= current, joint["name"]
 
 
-def test_a_motor_model_has_the_same_gains_in_each_variant():
+def test_an_actuator_model_has_the_same_gains_in_each_variant():
     shared = {}
     for variant in ROS2_CONTROL_VARIANTS:
         for model, gains in ros2_control(variant).get("firmware_gains", {}).items():
