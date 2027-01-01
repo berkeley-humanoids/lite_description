@@ -24,6 +24,8 @@ def generate(robot_dir: Path, keep_assets: bool = False, convert: bool = False) 
     ``keep_assets`` keeps ``cad/assets/`` and ``cad/robot.pkl`` for collider editing.
     ``convert`` rebuilds from ``cad/robot.pkl`` instead of calling the Onshape API.
     """
+    if robot_model.cad_tool(robot_dir.name) != "Onshape":
+        raise ValueError(f"{robot_dir.name} does not come from Onshape. Export it from its CAD project.")
     cad_dir = robot_dir / "cad"
     assets_dir = cad_dir / "assets"
     output_filename = json.loads((cad_dir / "config.json").read_text())["output_filename"]

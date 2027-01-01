@@ -8,7 +8,7 @@
     lite_description/robots/ (full-body `lite` and `lite_pro`, bimanual `lite_bimanual`,
     biped `lite_biped` and `lite_biped_alpha`) ships xacro as the ROS entry point, including a generated &lt;ros2_control&gt; block, plus a flattened URDF,
     an MJCF for the training and deployment sim, and meshes. The generator in the
-    `lite_description.workflow` Python package makes every artifact from Onshape CAD, so
+    `lite_description.workflow` Python package makes every artifact from CAD, so
     do not hand-edit them.
 
     The `hand` xacro arg of `lite` and `lite_pro` attaches a hand at the wrists. The build

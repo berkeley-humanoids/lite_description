@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "lite-description"
 version = "0.5.0"
-description = "URDF, MJCF and meshes for the Berkeley Humanoid Lite, and the generator that builds them from Onshape CAD"
+description = "URDF, MJCF and meshes for the Berkeley Humanoid Lite, and the generator that builds them from CAD"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []

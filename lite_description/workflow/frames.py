@@ -1,4 +1,4 @@
-"""Check the mate connectors of an Onshape export, then turn the link frames parallel to the root.
+"""Check the mate connectors of a CAD export, then turn the link frames parallel to the root.
 
 The ``urdf`` stage calls ``apply`` for each variant. If the variant has ``cad/frames.json``:
 

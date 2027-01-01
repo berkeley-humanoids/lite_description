@@ -1,6 +1,6 @@
 # Generation
 
-A generator makes the URDF, the MJCF, the xacro and the meshes of each variant from the Onshape CAD. Each variant is an assembly and a configuration of the Onshape document `e9ee61a2e2678af2088d9f31`. `cad/config.json` sets them. The CAD has no assembly with the 3-DoF waist of `lite_pro`. Thus `lite_pro` is the `lite` export with two more joints, `waist_roll` and `waist_pitch`. Their axes cross 80 mm above `waist_yaw`, 160 mm above the hip center. The links between the three waist joints have no parts. The `cad/config.json` of `lite_pro` still names the old Pro assembly, thus an Onshape export of `lite_pro` gives the old model.
+A generator makes the URDF, the MJCF, the xacro and the meshes of each variant from its CAD. `lite` comes from [SolidCraft](#variants-from-solidcraft). Each other variant is an assembly and a configuration of the Onshape document `e9ee61a2e2678af2088d9f31`. `cad/config.json` sets them. The CAD has no assembly with the 3-DoF waist of `lite_pro`. Thus `lite_pro` is the last Onshape export of `lite` with two more joints, `waist_roll` and `waist_pitch`. Their axes cross 80 mm above `waist_yaw`, 160 mm above the hip center. The links between the three waist joints have no parts. The `cad/config.json` of `lite_pro` still names the old Pro assembly, thus an Onshape export of `lite_pro` gives the old model.
 
 ## Run the generator
 
@@ -32,15 +32,29 @@ The optional sole hull has its own command. The command reads the shoe mesh from
 uv run lite-description-foot-hull lite_biped
 ```
 
+## Variants from SolidCraft
+
+`cad/config.json` of `lite` has `"cad": "SolidCraft"`. Its design and the exporter are in the CAD project, which is not public. The exporter, `export.py <checkout>`, takes the place of onshape-to-robot, and has the same output:
+
+1. It writes `urdf/lite.urdf`, `meshes/visual/`, `cad/joint_properties.json` and `cad/config.json` into a checkout of this repository.
+2. It runs the `urdf`, `mjcf` and `xacro` stages.
+3. It prints the differences from the files that it replaces.
+
+The checkout changes only if each stage passes. The shapes, masses and colliders are the same as in the last Onshape export of `lite`, apart from small differences: up to 8 g in a mass and up to 5 mm in the visual mesh of the chest.
+
+The colliders, the motor values, the masses and the mount frames are in the design. Thus `lite` has no `cad/scad/`, and an export needs no correction by hand. Do not edit the files of step 1: the next export overwrites them. `frames.json` and `physics.json` stay inputs of this repository.
+
+After an edit of `physics.json`, run `uv run lite-description-generate lite`. It runs only the stages of step 2.
+
 ## Inputs
 
 The inputs of each variant are in `robots/<variant>/cad/`:
 
-- `config.json`: the Onshape document and the export options.
+- `config.json`: the CAD tool, the Onshape document or the SolidCraft design, and the export options.
 - `joint_properties.json`: the armature, friction loss, effort limit and velocity limit of each joint. The velocity limit is the no-load speed of the joint's motor, from the tables in `lite_description/actuators/`.
 - `physics.json`: the MuJoCo `<option>`, and the opt-in free joint, base IMU, foot contact model and contact excludes.
 - `ros2_control.json`: the hardware map. A variant without this file gets a model-only xacro.
-- `scad/`: the collider sources.
+- `scad/`: the collider sources of a variant from Onshape.
 - `frames.json`: the A pose and the joints of rule 4. If a variant has this file, the `urdf` stage checks its mate connectors and turns its link frames. See [Frames](frames.md).
 
 ## Edit colliders
@@ -119,8 +133,8 @@ The xacro expansion tests need ROS. Thus `uv run --group test pytest` skips them
 - The MJCF has sensors only if `physics.json` asks for the base IMU. `mujoco_ros2_control` aborts on a sensor that is not on a `<site>`.
 - The `mjcf/<variant>_scene.xml` files of the bipeds are hand-written. The generator does not make them.
 - The URDF of `lite_biped` is the URDF of `lite_biped_alpha` with the foot links of the `lite_biped` export, and `meshes/visual/` takes every mesh of `lite_biped_alpha` except the feet. The Onshape workspace of `lite_biped` has the shoe but not the battery chest, and the workspace of `lite_biped_alpha` has the chest but not the shoe. Thus the two variants differ only in the feet. An export of `lite_biped` from Onshape overwrites this URDF.
-- The CAD mate connectors `frame_<side>_hand_mount` of `lite` and `lite_pro` have z into the forearm. The URDF has them turned onto the [mount convention](hands.md#mount-frames). An export from Onshape gives the CAD orientations again.
-- The CAD of `lite` and `lite_pro` has a 52 g placeholder hand with 20 finger joints at each wrist. The URDF leaves it out, because a hand attaches at load time. An export from Onshape gives the placeholder hands again.
+- The Onshape mate connectors `frame_<side>_hand_mount` of `lite_pro` have z into the forearm. The URDF has them turned onto the [mount convention](hands.md#mount-frames). An export from Onshape gives the CAD orientations again.
+- The CAD of `lite` and `lite_pro` has a 52 g placeholder hand with 20 finger joints at each wrist. The URDF leaves it out, because a hand attaches at load time. The SolidCraft export leaves it out too, but an export from Onshape gives the placeholder hands again.
 - The `pelvis` inertial of `lite_biped` and `lite_biped_alpha` is set by hand in the URDF, because the CAD chest is a solid placeholder. The pelvis and chest weigh 3.85 kg with the Jetson, and the two batteries 1.247 kg. The waist keeps its CAD 2.1 kg. The other 2.997 kg sits at the centroid of the chest, with the chest inertia scaled to that mass. An export from Onshape overwrites the inertial.
-- Each variant has its own `meshes/` directory, because each variant is a separate Onshape export. Thus the variants hold duplicate copies of shared parts: 82 of the 211 visual meshes are duplicates.
+- Each variant has its own `meshes/` directory, because each variant is a separate export. Thus the variants hold duplicate copies of shared parts.
 - The ament package installs each `robots/<variant>/` except `cad/`. The wheel also leaves out `cad/`. The ament build installs the generated files of each hand to `robots/hands/<hand>/`. The wheel holds only the hand inputs.
