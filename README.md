@@ -4,7 +4,7 @@
 [![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E.svg)](https://docs.ros.org/en/jazzy/)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
-This repository has the robot descriptions of the Berkeley Humanoid Lite V2, an open-source humanoid with [RobStride](https://robstride.com) actuators. Each variant has a URDF, an MJCF, a xacro and meshes. A generator makes these files from the Onshape CAD, so do not edit them by hand.
+This repository has the robot descriptions of the Berkeley Humanoid Lite V2, an open-source humanoid with [RobStride](https://robstride.com) actuators. Each variant has a URDF, an MJCF, a xacro and meshes. A generator makes these files from the CAD, so do not edit them by hand.
 
 ## Variants
 

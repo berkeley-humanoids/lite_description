@@ -1,4 +1,4 @@
-"""Generate the URDF, MJCF and xacro of a robot from its Onshape CAD.
+"""Generate the URDF, MJCF and xacro of a robot from its CAD.
 
 The flat URDF (``urdf/<robot>.urdf``) is the kinematic hub. The MJCF and the xacro derive
 from it, so the three formats cannot drift apart. The stages run in this order:
@@ -9,7 +9,8 @@ from it, so the three formats cannot drift apart. The stages run in this order:
   xacro    hub -> xacro/<robot>.*.xacro, with base_link
 
 The onshape stage costs about 1000 Onshape API requests. Thus it runs only if the hub is
-missing, if ``--force`` is given, or if ``--only`` names it.
+missing, if ``--force`` is given, or if ``--only`` names it. A robot from SolidCraft has no
+onshape stage: the CAD project exports its hub and meshes, then runs the other stages.
 
 Usage:
   lite-description-generate lite_bimanual
@@ -42,7 +43,11 @@ def main(argv: list[str] | None = None) -> None:
     unknown = sorted(set(stages) - set(STAGES))
     if unknown:
         parser.error(f"unknown stages {unknown}, expected some of {list(STAGES)}")
-    if not args.only and not args.force and (robot_dir / "urdf" / f"{robot_dir.name}.urdf").exists():
+    if robot_model.cad_tool(robot_dir.name) != "Onshape":
+        if args.force or (args.only and "onshape" in stages):
+            parser.error(f"{args.robot} does not come from Onshape. Export it from its CAD project.")
+        stages = [stage for stage in stages if stage != "onshape"]
+    elif not args.only and not args.force and (robot_dir / "urdf" / f"{robot_dir.name}.urdf").exists():
         print("[onshape] skipped, because the URDF hub exists. Pass --force to export again.")
         stages.remove("onshape")
 

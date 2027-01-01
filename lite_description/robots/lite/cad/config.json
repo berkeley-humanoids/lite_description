@@ -1,24 +1,9 @@
 {
-    "document_id": "e9ee61a2e2678af2088d9f31",
-    "output_format": "urdf",
-    "workspace_id": "26c0b8ae0ee1fec90698ed7b",
-    "assembly_name": "Humanoid Export",
-    "configuration": "Configuration=Sim",
-    "robot_name": "lite",
-    "output_filename": "lite",
-    "include_configuration_suffix": false,
-    "ignore": {},
-    "round_decimals": 12,
-    "merge_stls": true,
-    "simplify_stls": true,
-    "max_stl_size": 2,
-    "use_scads": true,
-    "no_collision_meshes": true,
-    "joint_properties": {
-        "default": {
-            "max_effort": 100,
-            "max_velocity": 100,
-            "friction": 0.1
-        }
-    }
+    "cad": "SolidCraft",
+    "design": "robot.sc",
+    "leave_out": [
+        "left_palm",
+        "right_palm"
+    ],
+    "mesh_accuracy": 0.2
 }

@@ -1,6 +1,6 @@
 # Frames
 
-onshape-to-robot makes each link frame the mate connector of the joint that moves the link. Thus the link frames of an export point in different directions. For `lite` and `lite_pro`, the `urdf` stage checks each mate connector against the rules below. Then it turns each link frame parallel to the root frame in the A pose.
+The CAD export makes each link frame the mate connector of the joint that moves the link. In SolidCraft, the mate connector is the connector of the joint. Thus the link frames of an export point in different directions. For `lite` and `lite_pro`, the `urdf` stage checks each mate connector against the rules below. Then it turns each link frame parallel to the root frame in the A pose.
 
 ![Mate connectors in the A pose and in the T pose of the export, and link frames after the conversion](images/frames_overview.png)
 
