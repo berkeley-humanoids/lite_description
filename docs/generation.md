@@ -8,9 +8,9 @@ Run the generator from a checkout. The installed package does not have the `cad/
 
 ```bash
 uv sync --extra cad
-uv run lite-description-generate lite_dummy                    # All stages
-uv run lite-description-generate lite_dummy --only mjcf,xacro  # After an edit of physics.json or ros2_control.json
-uv run lite-description-generate lite_dummy --force            # Export from Onshape again
+uv run lite-description-generate lite_bimanual                    # All stages
+uv run lite-description-generate lite_bimanual --only mjcf,xacro  # After an edit of physics.json or ros2_control.json
+uv run lite-description-generate lite_bimanual --force            # Export from Onshape again
 ```
 
 | Stage | Module | Reads | Writes |
@@ -20,7 +20,7 @@ uv run lite-description-generate lite_dummy --force            # Export from Ons
 | `mjcf` | `urdf_to_mjcf` | `urdf/<variant>.urdf`, `cad/joint_properties.json`, `cad/physics.json` | `mjcf/<variant>.xml` |
 | `xacro` | `urdf_to_xacro` | `urdf/<variant>.urdf`, `cad/ros2_control.json` | `xacro/<variant>.*.xacro` |
 
-Each module of `lite_description.workflow` is a pipeline or a stage that runs alone, for example `uv run python -m lite_description.workflow.urdf_to_mjcf lite_dummy`. The hand pipeline runs when you first load a hand. See [Hands](hands.md#add-a-hand).
+Each module of `lite_description.workflow` is a pipeline or a stage that runs alone, for example `uv run python -m lite_description.workflow.urdf_to_mjcf lite_bimanual`. The hand pipeline runs when you first load a hand. See [Hands](hands.md#add-a-hand).
 
 The `onshape` stage costs about 1000 Onshape API requests. Thus it runs only if the URDF is missing, with `--force`, or with `--only onshape`.
 
@@ -48,13 +48,13 @@ The inputs of each variant are in `robots/<variant>/cad/`:
 1. Export the Onshape assets to `cad/assets/`:
 
    ```bash
-   uv run lite-description-onshape-to-urdf lite_dummy --keep-assets
+   uv run lite-description-onshape-to-urdf lite_bimanual --keep-assets
    ```
 
 2. Edit a shape. The editor writes `chest.scad` in `cad/assets/`:
 
    ```bash
-   cd lite_description/robots/lite_dummy/cad/assets/
+   cd lite_description/robots/lite_bimanual/cad/assets/
    uv run onshape-to-robot-edit-shape ./chest.stl
    ```
 
@@ -67,13 +67,13 @@ The inputs of each variant are in `robots/<variant>/cad/`:
 4. Make the URDF again from the saved export, without the Onshape API. This command also deletes `cad/assets/`:
 
    ```bash
-   uv run lite-description-onshape-to-urdf lite_dummy --convert
+   uv run lite-description-onshape-to-urdf lite_bimanual --convert
    ```
 
 5. Run the other stages:
 
    ```bash
-   uv run lite-description-generate lite_dummy
+   uv run lite-description-generate lite_bimanual
    ```
 
 6. [Render the images](#render-the-images) again.

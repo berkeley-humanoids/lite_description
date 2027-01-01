@@ -1,6 +1,6 @@
 # ros2_control
 
-A variant with a `cad/ros2_control.json` has a `<ros2_control>` block in its xacro: `lite_dummy`, `lite_bimanual`, `lite_biped` and `lite_biped_alpha`. `lite` and `lite_pro` have a model-only xacro.
+A variant with a `cad/ros2_control.json` has a `<ros2_control>` block in its xacro: `lite_bimanual`, `lite_biped` and `lite_biped_alpha`. `lite` and `lite_pro` have a model-only xacro.
 
 ## Backends
 
@@ -27,7 +27,7 @@ Each backend has one `<ros2_control>` block for each CAN bus, with the same comp
 - `firmware_gains`: the current-loop gains and the velocity filter gain of each actuator model.
 - `"hardware_params": {"write_firmware_limits": "true"}`: also writes the `torque_limit` and the `current_limit` of each joint.
 
-`lite_bimanual`, `lite_biped` and `lite_biped_alpha` set them. The actuators of `lite_dummy` keep their stored values.
+Each variant with a `ros2_control.json` sets them.
 
 | Actuator | Current loop | Velocity filter gain | Current limit | Largest `kd` |
 |---|---|---|---|---|
@@ -42,11 +42,11 @@ With these gains, the actuators can ring at a `kd` above the limit in the table.
 
 | Arg | Default | Variants | Function |
 |---|---|---|---|
-| `use_mock_hardware` | `true` | all four | Selects the backend. |
-| `sim_mujoco` | `false` | all four | Selects the backend. |
-| `can_interface_left` | `can0`, bipeds `can2` | all four | CAN interface of the left side. |
-| `can_interface_right` | `can1`, bipeds `can3` | all four | CAN interface of the right side. |
-| `calibration_file` | `""` | all four | Calibration file of `RobstrideSystem`. |
+| `use_mock_hardware` | `true` | all | Selects the backend. |
+| `sim_mujoco` | `false` | all | Selects the backend. |
+| `can_interface_left` | `can0`, bipeds `can2` | all | CAN interface of the left side. |
+| `can_interface_right` | `can1`, bipeds `can3` | all | CAN interface of the right side. |
+| `calibration_file` | `""` | all | Calibration file of `RobstrideSystem`. |
 | `imu_port` | `/dev/ttyUSB0` | bipeds | Serial port of the base IMU. |
 | `imu_mount_rpy` | `0 0 0` | bipeds | Orientation of the IMU in the pelvis frame, as roll, pitch and yaw in rad. The IMU driver turns its readings into the pelvis frame. |
 

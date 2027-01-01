@@ -18,8 +18,7 @@ Each image shows the visual meshes (left) and the colliders (right).
     <td align="center"><img src="docs/images/lite_biped_alpha.png" height="180" alt="lite_biped_alpha"><br><code>lite_biped_alpha</code></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/images/lite_dummy.png" height="180" alt="lite_dummy"><br><code>lite_dummy</code></td>
-    <td align="center" colspan="2"><img src="docs/images/lite_bimanual.png" height="180" alt="lite_bimanual"><br><code>lite_bimanual</code></td>
+    <td align="center" colspan="4"><img src="docs/images/lite_bimanual.png" height="180" alt="lite_bimanual"><br><code>lite_bimanual</code></td>
   </tr>
 </table>
 
@@ -29,7 +28,6 @@ Each image shows the visual meshes (left) and the colliders (right).
 | `lite_pro` | Full body: legs, 3-DoF waist, arms, neck | 34 | `pelvis`, fixed | Model only |
 | `lite_biped` | V2 legs: 3-DoF hip, knee, 3-DoF ankle, and the battery chest | 14 | `pelvis`, free | RobStride, 2 CAN buses, base IMU |
 | `lite_biped_alpha` | `lite_biped` with a flat debug foot | 14 | `pelvis`, free | RobStride, 2 CAN buses, base IMU |
-| `lite_dummy` | V1 upper body: arms, neck | 17 | `chest`, fixed | RobStride, 2 CAN buses |
 | `lite_bimanual` | V2 arms, no neck | 14 | `chest`, fixed | RobStride, 2 CAN buses |
 
 In the MJCF, a "free" root body has a free joint, and a "fixed" root body is fixed to the world.
