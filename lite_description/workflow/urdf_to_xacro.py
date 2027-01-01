@@ -142,13 +142,14 @@ def build_hand_xacro(roots: dict[str, ET.Element], hand: str, banner: str) -> st
 # ---------------------------------------------------------------------------
 
 
-def _joint_macro(robot: str, command: list[str], state: list[str]) -> str:
+def _joint_macro(robot: str, command: list[str], state: list[str], firmware_gains: dict) -> str:
     """Return the joint macro."""
     lines = [f'      <command_interface name="{n}"/>' for n in command]
     lines += [f'      <state_interface name="{n}"/>' for n in state]
     interfaces = "\n".join(lines)
     hardware = ("can_id", "model", "direction",
-                "lower_limit", "upper_limit", "torque_limit", "current_limit")
+                "lower_limit", "upper_limit", "torque_limit", "current_limit",
+                *(next(iter(firmware_gains.values())) if firmware_gains else ()))
     header = f"""  <!-- One joint: {len(command)} command + {len(state)} state interfaces (MIT mode).
        The params are read by humanoid_devices_robstride. The mock and MuJoCo backends
        ignore params they do not know, so this one macro serves all three. -->"""
@@ -162,7 +163,7 @@ def _joint_macro(robot: str, command: list[str], state: list[str]) -> str:
   </xacro:macro>"""
 
 
-def _joint_call(robot: str, joint: dict, limits: dict) -> str:
+def _joint_call(robot: str, joint: dict, limits: dict, firmware_gains: dict) -> str:
     """Return one joint-macro instantiation, with position limits taken from the URDF."""
     limit = limits[joint["name"]]
     attributes = [
@@ -175,13 +176,15 @@ def _joint_call(robot: str, joint: dict, limits: dict) -> str:
         f'torque_limit="{joint["torque_limit"]}"',
         f'current_limit="{joint["current_limit"]}"',
     ]
+    if firmware_gains:
+        attributes += [f'{param}="{gain}"' for param, gain in firmware_gains[joint["model"]].items()]
     head = f"    <xacro:{robot}_joint "
     return f"{head}{_pack(attributes, ' ' * len(head))}/>"
 
 
-def _group_macro(robot: str, group: str, joints: list[dict], limits: dict) -> str:
+def _group_macro(robot: str, group: str, joints: list[dict], limits: dict, firmware_gains: dict) -> str:
     """Return the macro that instantiates every joint of one group."""
-    calls = "\n".join(_joint_call(robot, joint, limits) for joint in joints)
+    calls = "\n".join(_joint_call(robot, joint, limits, firmware_gains) for joint in joints)
     return f"""{_macro_open(f"{robot}_{group}_joints", [])}
 {calls}
   </xacro:macro>"""
@@ -237,16 +240,18 @@ def _combined_macro(robot: str, groups: list[dict], backends: dict, imu: dict | 
 
 
 def _real_macro(
-    robot: str, groups: list[dict], params: list[str], backends: dict, imu: dict | None
+    robot: str, groups: list[dict], params: list[str], backends: dict, imu: dict | None,
+    hardware_params: dict
 ) -> str:
     """Return the real-hardware macro: one ``<ros2_control>`` block per CAN bus."""
     blocks = []
+    constants = "".join(f'\n        <param name="{k}">{v}</param>' for k, v in hardware_params.items())
     for group in groups:
         blocks.append(f"""    <ros2_control name="{group["block_name"]}" type="system">
       <hardware>
         <plugin>{backends["real"]}</plugin>
         <param name="can_interface">${{{group["can_interface_arg"]}}}</param>
-        <param name="calibration_file">${{calibration_file}}</param>
+        <param name="calibration_file">${{calibration_file}}</param>{constants}
       </hardware>
       <xacro:{robot}_{group["name"]}_joints/>
     </ros2_control>""")
@@ -294,20 +299,22 @@ def build_ros2_control_xacro(robot: str, ros2_control: dict, limits: dict) -> st
     state = ros2_control["interfaces"]["state"]
     groups = ros2_control["groups"]
     imu = ros2_control.get("imu")
+    firmware_gains = ros2_control.get("firmware_gains", {})
     args = list(ros2_control["args"])
     # The real macro takes every arg except the backend switches, which only the top
     # macro reads. An arg a robot does not have (imu_port, imu_mount_rpy) is absent
     # everywhere, so ros2_control.json's `args` is the single source for both lists.
     real_params = [a for a in args if a not in (MOCK_ARG, SIM_ARG)]
 
-    parts = [_joint_macro(robot, command, state)]
+    parts = [_joint_macro(robot, command, state, firmware_gains)]
     parts += [
-        _group_macro(robot, group["name"], joints_by_group[group["name"]], limits)
+        _group_macro(robot, group["name"], joints_by_group[group["name"]], limits, firmware_gains)
         for group in groups
     ]
     parts += [
         _combined_macro(robot, groups, ros2_control["backends"], imu),
-        _real_macro(robot, groups, real_params, ros2_control["backends"], imu),
+        _real_macro(robot, groups, real_params, ros2_control["backends"], imu,
+                    ros2_control.get("hardware_params", {})),
         _top_macro(robot, args, real_params),
     ]
 

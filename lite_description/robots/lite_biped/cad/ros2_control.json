@@ -24,26 +24,35 @@
 
     "imu": {"name": "base_imu", "real_plugin": "humanoid_devices_witmotion/WitImuSensor", "real_block_name": "LiteBipedIMU"},
 
+    "hardware_params": {"write_firmware_limits": "true"},
+
+    "firmware_gains": {
+        "rs-00": {"current_kp": 0.2929, "current_ki": 0.1943, "current_filter_gain": 0.376, "velocity_filter_gain": 0.025},
+        "rs-02": {"current_kp": 0.1806, "current_ki": 0.1121, "current_filter_gain": 0.376, "velocity_filter_gain": 0.025},
+        "rs-05": {"current_kp": 0.5362, "current_ki": 0.1871, "current_filter_gain": 0.376, "velocity_filter_gain": 0.025},
+        "rs-06": {"current_kp": 0.2027, "current_ki": 0.0956, "current_filter_gain": 0.314, "velocity_filter_gain": 0.1}
+    },
+
     "groups": [
         {"name": "left_leg",  "block_name": "LiteBipedLeftLeg",  "can_interface_arg": "can_interface_left"},
         {"name": "right_leg", "block_name": "LiteBipedRightLeg", "can_interface_arg": "can_interface_right"}
     ],
 
     "joints": [
-        {"name": "left_hip_pitch",   "group": "left_leg",  "can_id": 31, "model": "rs-06", "direction": -1, "torque_limit": 36.0, "current_limit": 43},
-        {"name": "left_hip_roll",    "group": "left_leg",  "can_id": 32, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 43},
-        {"name": "left_hip_yaw",     "group": "left_leg",  "can_id": 33, "model": "rs-02", "direction": 1, "torque_limit": 17.0, "current_limit": 27},
-        {"name": "left_knee_pitch",  "group": "left_leg",  "can_id": 34, "model": "rs-06", "direction": -1, "torque_limit": 36.0, "current_limit": 43},
-        {"name": "left_ankle_yaw",   "group": "left_leg",  "can_id": 35, "model": "rs-00", "direction": 1, "torque_limit": 14.0, "current_limit": 16},
-        {"name": "left_ankle_pitch", "group": "left_leg",  "can_id": 36, "model": "rs-00", "direction": 1, "torque_limit": 14.0, "current_limit": 16},
-        {"name": "left_ankle_roll",  "group": "left_leg",  "can_id": 37, "model": "rs-05", "direction": -1, "torque_limit": 5.5,  "current_limit": 14},
+        {"name": "left_hip_pitch",   "group": "left_leg",  "can_id": 31, "model": "rs-06", "direction": -1, "torque_limit": 36.0, "current_limit": 57},
+        {"name": "left_hip_roll",    "group": "left_leg",  "can_id": 32, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 57},
+        {"name": "left_hip_yaw",     "group": "left_leg",  "can_id": 33, "model": "rs-02", "direction": 1, "torque_limit": 17.0, "current_limit": 23},
+        {"name": "left_knee_pitch",  "group": "left_leg",  "can_id": 34, "model": "rs-06", "direction": -1, "torque_limit": 36.0, "current_limit": 57},
+        {"name": "left_ankle_yaw",   "group": "left_leg",  "can_id": 35, "model": "rs-00", "direction": 1, "torque_limit": 14.0, "current_limit": 15.5},
+        {"name": "left_ankle_pitch", "group": "left_leg",  "can_id": 36, "model": "rs-00", "direction": 1, "torque_limit": 14.0, "current_limit": 15.5},
+        {"name": "left_ankle_roll",  "group": "left_leg",  "can_id": 37, "model": "rs-05", "direction": -1, "torque_limit": 5.5,  "current_limit": 11},
 
-        {"name": "right_hip_pitch",   "group": "right_leg", "can_id": 41, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 43},
-        {"name": "right_hip_roll",    "group": "right_leg", "can_id": 42, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 43},
-        {"name": "right_hip_yaw",     "group": "right_leg", "can_id": 43, "model": "rs-02", "direction": 1, "torque_limit": 17.0, "current_limit": 27},
-        {"name": "right_knee_pitch",  "group": "right_leg", "can_id": 44, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 43},
-        {"name": "right_ankle_yaw",   "group": "right_leg", "can_id": 45, "model": "rs-00", "direction": 1, "torque_limit": 14.0, "current_limit": 16},
-        {"name": "right_ankle_pitch", "group": "right_leg", "can_id": 46, "model": "rs-00", "direction": -1, "torque_limit": 14.0, "current_limit": 16},
-        {"name": "right_ankle_roll",  "group": "right_leg", "can_id": 47, "model": "rs-05", "direction": -1, "torque_limit": 5.5,  "current_limit": 14}
+        {"name": "right_hip_pitch",   "group": "right_leg", "can_id": 41, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 57},
+        {"name": "right_hip_roll",    "group": "right_leg", "can_id": 42, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 57},
+        {"name": "right_hip_yaw",     "group": "right_leg", "can_id": 43, "model": "rs-02", "direction": 1, "torque_limit": 17.0, "current_limit": 23},
+        {"name": "right_knee_pitch",  "group": "right_leg", "can_id": 44, "model": "rs-06", "direction": 1, "torque_limit": 36.0, "current_limit": 57},
+        {"name": "right_ankle_yaw",   "group": "right_leg", "can_id": 45, "model": "rs-00", "direction": 1, "torque_limit": 14.0, "current_limit": 15.5},
+        {"name": "right_ankle_pitch", "group": "right_leg", "can_id": 46, "model": "rs-00", "direction": -1, "torque_limit": 14.0, "current_limit": 15.5},
+        {"name": "right_ankle_roll",  "group": "right_leg", "can_id": 47, "model": "rs-05", "direction": -1, "torque_limit": 5.5,  "current_limit": 11}
     ]
 }
